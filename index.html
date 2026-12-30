@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Spline+Sans+Mono:wght@400&family=Zen+Old+Mincho&display=swap">
 <link rel="stylesheet" href="https://halv.kr/fonts/sans/sans.css?v=1">
 <link rel="stylesheet" href="https://halv.kr/house.css?v=2">
-<link rel="stylesheet" href="https://halv.kr/wikitool.css?v=4">
+<link rel="stylesheet" href="https://halv.kr/wikitool.css?v=5">
 <script src="https://halv.kr/wikilang.js?v=1" charset="utf-8"></script>
 <script src="lang.js?v=1" charset="utf-8"></script>
 <style>
@@ -49,17 +49,21 @@
 }
 @media (prefers-color-scheme: dark) { :root { --warn: #ffa344; } }
 
-/* ══ 도구 띠: 고른 것에 맞는 묶음 ══ */
+/* ══ 도구 띠: 고른 것에 맞는 묶음 ══
+   네 벌을 같은 자리에 겹쳐 두고 고른 것만 보인다. 줄 높이는 가장 긴 벌에 맞춰지므로, 무엇을 골라도 아랫줄이 움직이지 않는다 */
 .tools { row-gap: var(--sp-2); }
-.ctxtools { display: flex; flex: 1 0 100%; align-items: center; gap: var(--sp-3); min-height: calc(var(--control) + 2px); }
-.trow2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
-.tset, .trow2 .tgroup { display: inline-flex; flex: none; align-items: center; border: var(--edge); border-radius: var(--radius); }
-.trow2 > .tsep { display: none; }
-.tset { display: none; }
+.ctxtools { display: grid; flex: 1 0 100%; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--sp-2) var(--sp-3); }
+.ctxtools .ctxname { grid-area: 1 / 1; }
+.tset { grid-area: 1 / 2; display: flex; flex-wrap: wrap; align-content: start; row-gap: var(--sp-2); visibility: hidden; }
 .ctxtools[data-mode="st"] .tset[data-for="st"], .ctxtools[data-mode="tr"] .tset[data-for="tr"],
-.ctxtools[data-mode="cell"] .tset[data-for="cell"], .ctxtools[data-mode="hl"] .tset[data-for="hl"] { display: inline-flex; }
+.ctxtools[data-mode="cell"] .tset[data-for="cell"], .ctxtools[data-mode="hl"] .tset[data-for="hl"] { visibility: visible; }
+.trow2 { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--sp-2); }
+#fmtBar { display: contents; }
+#fmtBar > .grp:last-child { margin-right: var(--sp-2); border-radius: 0 var(--radius) var(--radius) 0; }
+.trow2 > .cellgrp { border-radius: var(--radius); }
+.trow2 > .tsep { display: none; }
 .tsep { align-self: stretch; border-left: var(--edge); }
-.tset .ctxhint { padding: 0 var(--sp-3); border-left: var(--edge); line-height: var(--control); }
+.tset .ctxhint { flex: 1 1 0; min-width: 0; padding: 0 var(--sp-3); line-height: var(--control); }
 .minsbox { display: inline-flex; align-items: center; gap: 4px; padding: 0 var(--sp-2); color: var(--color-muted-2); font-size: var(--fs-small); }
 .mins { width: 3.6em; height: var(--control-s) !important; padding: 0 .4rem !important; text-align: right; }
 .swatchbtn { position: relative; }
@@ -290,9 +294,9 @@ textarea.code.big { flex: 1; min-height: 0; resize: none; }
 
 /* ══ 좁은 화면 ══ */
 @media (max-width: 900px) {
-  .tools { display: block; overflow: visible; }
-  .ctxtools, .trow2 { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .trow2 { margin-top: var(--sp-2); }
+  .ctxtools { grid-template-columns: minmax(0, 1fr); }
+  .ctxtools .ctxname { justify-self: start; }
+  .tset { grid-area: 2 / 1; }
   .panel { position: fixed; inset: auto 0 0; z-index: 40; max-height: 62vh; margin: 0; border-width: 1px 0 0; border-radius: 0; background: var(--color-bg); box-shadow: 0 -6px 18px -10px rgb(0 0 0 / .25); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .fx .where { width: 7em; }
   .scope { width: 6em; }
@@ -751,9 +755,9 @@ table.jtt {
     <nav aria-label="위키 도구"><a href="https://e.halv.kr/">위키 편집기</a><a class="active" aria-current="page" href="./">시각표 편집기</a><a href="https://e.halv.kr/m2m/">MD 변환기</a></nav>
     <div class="acts">
       <span class="strip"><button class="ib" id="btnUndo" type="button" data-icon="undo" data-tip="되돌리기 (Ctrl+Z)" aria-label="되돌리기"></button><button class="ib" id="btnRedo" type="button" data-icon="redo" data-tip="다시 하기 (Ctrl+Y)" aria-label="다시 하기"></button></span>
-      <button class="btn" id="btnImport" type="button" title="위키 문서의 시각표 문법을 붙여 넣어 엽니다">가져오기</button>
+      <span class="actgrp"><button class="btn" id="btnImport" type="button" title="위키 문서의 시각표 문법을 붙여 넣어 엽니다">가져오기</button>
       <button class="btn" id="btnNew" type="button" title="빈 틀로 새로 시작합니다">새 문서</button>
-      <button class="btn primary" id="btnCopy" type="button" title="위키 문서에 붙여 넣을 문법을 복사합니다"><span class="lg" data-tr>위키 문법 </span>복사</button>
+      <button class="btn primary" id="btnCopy" type="button" title="위키 문서에 붙여 넣을 문법을 복사합니다"><span class="lg" data-tr>위키 문법 </span>복사</button></span>
     </div>
   </header>
 
@@ -781,54 +785,68 @@ table.jtt {
           <div class="tgroup ctxtools" id="ctxTools" role="group" aria-label="고른 것에 맞는 도구" data-mode="cell">
             <span class="ctxname" id="ctxName" aria-live="polite">칸</span>
             <div class="tset" data-for="st" role="group" aria-label="역 도구">
+              <span class="grp">
               <button class="ib" type="button" data-act="stAbove" data-icon="rowAbove" data-tip="위에 역 추가"></button>
               <button class="ib" type="button" data-act="stBelow" data-icon="rowAdd" data-tip="아래에 역 추가 (Ctrl+Enter)"></button>
               <button class="ib" type="button" data-act="stFree" data-icon="note" data-tip="아래에 주석 행 추가"></button>
               <button class="ib" type="button" data-act="stPick" data-icon="import" data-tip="다른 시각표에서 역 가져오기 (구간·상하행 뒤집기)"></button>
-              <span class="tsep" aria-hidden="true"></span>
+              </span>
+              <span class="grp">
               <button class="ib" type="button" data-act="stPair" data-st="pair" aria-pressed="false" data-icon="split" data-tip="착·발 두 줄로 나누기 / 합치기"></button>
               <button class="ib" type="button" data-act="stTrack" data-st="track" aria-pressed="false" data-icon="track" data-tip="번선 줄 넣기 / 빼기 (착·발 사이, 착 아래, 발 위)"></button>
               <button class="ib" type="button" data-act="stSplit" data-st="kmsplit" aria-pressed="false" data-icon="kmSplit" data-tip="거리를 착 줄·발 줄에 따로"></button>
               <button class="ib" type="button" data-act="stLine" data-st="line" aria-pressed="false" data-icon="bTop" data-tip="이 역 위에 가로선"></button>
-              <span class="tsep" aria-hidden="true"></span>
+              </span>
+              <span class="grp">
               <button class="ib txt" type="button" data-act="nm0" data-st="nm" data-nmv="" aria-pressed="false" data-tip="역명 보통" aria-label="역명 보통"><span>역</span></button>
               <button class="ib txt" type="button" data-act="nm1" data-st="nm" data-nmv="*" aria-pressed="false" data-tip="역명 굵게" aria-label="역명 굵게"><b>역</b></button>
               <button class="ib txt" type="button" data-act="nm2" data-st="nm" data-nmv="**" aria-pressed="false" data-tip="역명 크고 굵게" aria-label="역명 크고 굵게"><b class="big">역</b></button>
-              <span class="tsep" aria-hidden="true"></span>
+              </span>
+              <span class="grp">
               <button class="ib" type="button" data-act="stUp" data-icon="up" data-tip="위로 이동"></button>
               <button class="ib" type="button" data-act="stDown" data-icon="down" data-tip="아래로 이동"></button>
               <button class="ib" type="button" data-act="drawProp" data-icon="sliders" data-tip="오른쪽 역명·이름표·역 서식 원문"></button>
               <button class="ib danger" type="button" data-act="stDel" data-icon="trash" data-tip="역 삭제"></button>
+              </span>
             </div>
             <div class="tset" data-for="tr" role="group" aria-label="열차 도구">
+              <span class="grp">
               <button class="ib" type="button" data-act="trLeft" data-icon="colLeft" data-tip="왼쪽에 열차 추가"></button>
               <button class="ib" type="button" data-act="trRight" data-icon="colAdd" data-tip="오른쪽에 열차 추가"></button>
               <button class="ib" type="button" data-act="trGap" data-icon="gapCol" data-tip="오른쪽에 간격 열 추가 — 열차 대신 ‘이 사이 30분 간격’처럼 적는 열"></button>
-              <span class="tsep" aria-hidden="true"></span>
+              </span>
+              <span class="grp">
               <label class="minsbox" data-tip="복제·시각 이동 간격(분)"><span data-icon="clock"></span><input class="mins" id="mins" type="number" value="30" step="1" aria-label="간격(분)"><span>분</span></label>
               <button class="ib" type="button" data-act="trDup" data-icon="dup" data-tip="복제 (시각 +간격, 번호 +2)"></button>
               <button class="ib" type="button" data-act="trShift" data-icon="shift" data-tip="시각을 간격만큼 이동"></button>
-              <span class="tsep" aria-hidden="true"></span>
+              </span>
+              <span class="grp">
               <button class="ib" type="button" data-act="trLine" data-tr="line" aria-pressed="false" data-icon="bLeft" data-tip="이 열차 왼쪽에 굵은 세로선"></button>
               <span class="tsep" aria-hidden="true"></span>
               <button class="ib" type="button" data-act="trMoveL" data-icon="left" data-tip="왼쪽으로 이동"></button>
               <button class="ib" type="button" data-act="trMoveR" data-icon="right" data-tip="오른쪽으로 이동"></button>
               <button class="ib" type="button" data-act="drawProp" data-icon="sliders" data-tip="열차 이름표·서식 원문"></button>
               <button class="ib danger" type="button" data-act="trDel" data-icon="trash" data-tip="열차 삭제"></button>
+              </span>
             </div>
             <div class="tset" data-for="cell" role="group" aria-label="칸 도구">
+              <span class="grp">
               <button class="ib" type="button" data-act="stBelow" data-icon="rowAdd" data-tip="아래에 역 추가 (Ctrl+Enter)"></button>
               <button class="ib" type="button" data-act="trRight" data-icon="colAdd" data-tip="오른쪽에 열차 추가"></button>
+              </span>
               <span class="ctxhint">역 칸·행 번호를 고르면 역 도구, ㄱ·ㄴ이나 열차번호를 고르면 열차 도구</span>
             </div>
             <div class="tset" data-for="hl" role="group" aria-label="머리 왼쪽 도구">
+              <span class="grp">
               <button class="ib" type="button" data-act="hdrRaw" data-hl="raw" aria-pressed="false" data-icon="gridEdit" data-tip="왼쪽 칸 직접 짜기 (병합·대각선·세로쓰기) / 기본 모양으로"></button>
               <button class="ib" type="button" data-act="stBelow" data-icon="rowAdd" data-tip="아래에 역 추가"></button>
               <button class="ib" type="button" data-act="trRight" data-icon="colAdd" data-tip="오른쪽에 열차 추가"></button>
+              </span>
             </div>
           </div>
           <div class="trow2">
           <div class="tgroup" role="group" aria-label="서식" id="fmtBar">
+            <span class="grp">
             <button class="ib" type="button" data-tog="fw=b" data-icon="bold" data-tip="굵게 (Ctrl+B)" aria-pressed="false"></button>
             <details class="menu"><summary class="ib dd" data-icon="size" data-tip="글자 크기" aria-label="글자 크기"></summary>
               <div class="pop narrow" id="popSize">
@@ -849,6 +867,8 @@ table.jtt {
             <details class="menu"><summary class="ib dd swatchbtn" data-icon="fill" data-tip="바탕색" aria-label="바탕색"><i class="cbar" id="barBg"></i></summary>
               <div class="pop narrow colorpop" data-color="bg"><div class="pophead">바탕색</div><div class="swatches"></div></div>
             </details>
+            </span>
+            <span class="grp">
             <details class="menu"><summary class="ib dd" data-icon="borders" data-tip="테두리" aria-label="테두리"></summary>
               <div class="pop narrow" id="popBorder">
                 <div class="pophead">테두리</div>
@@ -877,12 +897,15 @@ table.jtt {
             </details>
             <button class="ib" type="button" data-tog="v" data-icon="vert" data-tip="세로쓰기" aria-pressed="false"></button>
             <button class="ib" type="button" data-tog="wrap" data-icon="wrap" data-tip="줄바꿈 허용 (표를 넓히지 않음)" aria-pressed="false"></button>
+            </span>
+            <span class="grp">
             <button class="ib" type="button" data-tog="inv" data-icon="invert" data-tip="흑백 반전" aria-pressed="false"></button>
             <button class="ib" type="button" id="btnClearFmt" data-icon="eraser" data-tip="서식 지우기"></button>
             <button class="ib" type="button" data-act="merge" id="btnMerge" data-icon="merge" data-tip="병합 / 병합 해제" aria-pressed="false"></button>
+            </span>
           </div>
           <span class="tsep" aria-hidden="true"></span>
-          <div class="tgroup" role="group" aria-label="칸 내용">
+          <div class="grp cellgrp" role="group" aria-label="칸 내용">
             <button class="ib" type="button" data-act="drawCmp" id="btnCmp" aria-pressed="false" data-icon="pen" data-tip="내용 짜기: 칸 안의 글자·표지·아이콘·세로쓰기를 항목으로 쌓기"></button>
             <button class="ib" type="button" data-act="drawSym" id="btnSym" aria-pressed="false" data-icon="omega" data-tip="기호 넣기: 통과·경유 등"></button>
           </div>
