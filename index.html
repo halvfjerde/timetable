@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Spline+Sans+Mono:wght@400&family=Zen+Old+Mincho&display=swap">
 <link rel="stylesheet" href="https://halv.kr/fonts/sans/sans.css?v=1">
 <link rel="stylesheet" href="https://halv.kr/house.css?v=2">
-<link rel="stylesheet" href="https://halv.kr/wikitool.css?v=2">
+<link rel="stylesheet" href="https://halv.kr/wikitool.css?v=3">
 <style>
 /* 시각표 편집기: 편집 표와 구성 탭만. 틀, 단추, 도구 띠, 창은 house.css 와 wikitool.css 에 있다.
    DiaPro 는 미리보기(위키와 같은 모듈 CSS)에서만, 편집 표는 그 가운데 기호만 빌려 온다(DiaIcon) */
@@ -58,7 +58,6 @@
 .ctxtools[data-mode="cell"] .tset[data-for="cell"], .ctxtools[data-mode="hl"] .tset[data-for="hl"] { display: inline-flex; }
 .tsep { align-self: stretch; border-left: var(--edge); }
 .tset .ctxhint { padding: 0 var(--sp-3); border-left: var(--edge); line-height: var(--control); }
-.ctxtools[data-mode="cell"] .ctxname, .ctxtools[data-mode="hl"] .ctxname { color: var(--color-text); }
 .minsbox { display: inline-flex; align-items: center; gap: 4px; padding: 0 var(--sp-2); color: var(--color-muted-2); font-size: var(--fs-small); }
 .mins { width: 3.6em; height: var(--control-s) !important; padding: 0 .4rem !important; text-align: right; }
 .swatchbtn { position: relative; }
@@ -71,11 +70,10 @@
 
 /* ══ 고른 칸의 원문 ══ */
 .fx { display: flex; flex: none; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; }
-.fx .where { flex: none; max-width: 14em; overflow: hidden; color: var(--color-muted-2); font-size: var(--fs-small); text-overflow: ellipsis; white-space: nowrap; }
-.fx .where:empty { display: none; }
+.fx .where { flex: none; width: 12em; overflow: hidden; color: var(--color-muted-2); font-size: var(--fs-small); text-overflow: ellipsis; white-space: nowrap; }
 .fx input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 13px; }
 .fx input:disabled { opacity: .5; }
-.scope { flex: none; color: var(--color-muted-2); font-size: var(--fs-small); white-space: nowrap; }
+.scope { flex: none; width: 7em; overflow: hidden; text-overflow: ellipsis; color: var(--color-muted-2); font-size: var(--fs-small); white-space: nowrap; }
 .scope[data-kind="row"], .scope[data-kind="col"], .scope[data-kind="colrole"] { color: var(--color-accent); }
 
 /* ══ 내용·기호·속성: 띠 아래에 펼치는 종이 ══ */
@@ -292,6 +290,8 @@ textarea.code.big { flex: 1; min-height: 0; resize: none; }
   .ctxtools, .trow2 { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .trow2 { margin-top: var(--sp-2); }
   .panel { position: fixed; inset: auto 0 0; z-index: 40; max-height: 62vh; margin: 0; border-width: 1px 0 0; border-radius: 0; background: var(--color-bg); box-shadow: 0 -6px 18px -10px rgb(0 0 0 / .25); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .fx .where { width: 7em; }
+  .scope { width: 6em; }
   .toc { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .defs select { min-width: 6.5em; }
@@ -2412,7 +2412,7 @@ function updateFx() {
   const d = G && G.rows[S.r] && G.rows[S.r].cells[S.c];
   const fx = $('#fxInput'), where = $('#fxWhere');
   if (!d) { where.textContent = '—'; fx.value = ''; fx.disabled = true; return; }
-  where.textContent = describe(d);
+  where.textContent = where.title = describe(d);
   fx.disabled = d.t === 'blank' || d.t === 'gapx' || !!d.calc || d.t === 'colhead' || d.t === 'trhead' || !!d.ro || (d.t === 'deflabel' && defOf(d.area, d.i).raw);
   fx.placeholder = d.t === 'field' && isR(d.role) ? '비우면 왼쪽과 같음 · 예: しゅんせん, **ちゅうおう' : '';
   if (document.activeElement !== fx) fx.value = getRaw(d);
@@ -3059,7 +3059,7 @@ function refreshCtx() {
     name = area === 'rows' ? '머리 행 왼쪽' : '꼬리 행 왼쪽';
     press('[data-hl="raw"]', (area === 'rows' ? S.doc.rows : S.doc.foot).some((d) => d.raw));
   }
-  $('#ctxName').textContent = name;
+  const nameBox = $('#ctxName'); nameBox.textContent = nameBox.title = name;
 }
 // 머리·꼬리 행 왼쪽: 직접 짜기 ↔ 기본 모양
 function headLeftToggle() {
@@ -3089,7 +3089,7 @@ function refreshToolbar() {
   $('#barBg').style.background = getKV(a, 'bg') || 'transparent';
   const al = getKV(a, 'al'); const ai = { l: 'alignL', c: 'alignC', r: 'alignR' }[al] || 'alignL';
   const dd = $('#ddAlign'); if (dd.dataset.icon !== ai) { dd.dataset.icon = ai; paintIcons(dd.parentElement); }
-  const sc = $('#fmtScope'); sc.textContent = T ? T.label : '고른 것 없음'; sc.dataset.kind = T ? T.kind : '';
+  const sc = $('#fmtScope'); sc.textContent = sc.title = T ? T.label : '고른 것 없음'; sc.dataset.kind = T ? T.kind : '';
   sc.dataset.tip = !T ? '서식을 바꿀 칸을 고르세요' : T.kind === 'cell' ? '고른 칸에만 적용됩니다. 행·열 전체에 준 서식보다 우선합니다'
     : T.kind === 'row' ? '이 행 전체에 적용됩니다. 칸에 따로 준 서식이 있으면 그 칸은 예외가 됩니다'
     : T.kind === 'col' ? '이 열차의 시각 칸(역 행) 전체에 적용됩니다. 열차번호 등 머리 행은 빠집니다. 칸에 따로 준 서식이 있으면 그 칸은 예외가 됩니다'
