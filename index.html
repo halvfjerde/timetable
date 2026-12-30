@@ -24,7 +24,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Spline+Sans+Mono:wght@400&family=Zen+Old+Mincho&display=swap">
 <link rel="stylesheet" href="https://halv.kr/fonts/sans/sans.css?v=1">
 <link rel="stylesheet" href="https://halv.kr/house.css?v=2">
-<link rel="stylesheet" href="https://halv.kr/wikitool.css?v=3">
+<link rel="stylesheet" href="https://halv.kr/wikitool.css?v=4">
+<script src="https://halv.kr/wikilang.js?v=1" charset="utf-8"></script>
+<script src="lang.js?v=1" charset="utf-8"></script>
 <style>
 /* 시각표 편집기: 편집 표와 구성 탭만. 틀, 단추, 도구 띠, 창은 house.css 와 wikitool.css 에 있다.
    DiaPro 는 미리보기(위키와 같은 모듈 CSS)에서만, 편집 표는 그 가운데 기호만 빌려 온다(DiaIcon) */
@@ -170,6 +172,7 @@
 .grid td.free i { color: var(--faint); font-style: normal; }
 .grid td.cov { background: var(--surface-2); text-align: center; }
 .grid td.cov::after { content: "병합됨"; color: var(--faint); font-size: var(--fs-small); }
+:root:lang(ja) .grid td.cov::after { content: "結合済"; }
 .grid td .span { margin-left: 3px; color: var(--accent); font-size: .75em; vertical-align: super; }
 /* 열 이름 줄은 머리 행이어도 바탕이 없다 */
 .grid tr:first-child td:not(.rh):not(.gadd) { background-color: var(--surface); }
@@ -283,6 +286,7 @@ textarea.code.big { flex: 1; min-height: 0; resize: none; }
 #spOpts .spchk label { display: inline-flex; align-items: center; gap: 6px; }
 #spPreview { color: var(--color-muted-2); font-size: var(--fs-small); }
 #spPreview::before { content: "넣을 역  "; }
+:root:lang(ja) #spPreview::before { content: "挿入する駅  "; }
 
 /* ══ 좁은 화면 ══ */
 @media (max-width: 900px) {
@@ -749,7 +753,7 @@ table.jtt {
       <span class="strip"><button class="ib" id="btnUndo" type="button" data-icon="undo" data-tip="되돌리기 (Ctrl+Z)" aria-label="되돌리기"></button><button class="ib" id="btnRedo" type="button" data-icon="redo" data-tip="다시 하기 (Ctrl+Y)" aria-label="다시 하기"></button></span>
       <button class="btn" id="btnImport" type="button" title="위키 문서의 시각표 문법을 붙여 넣어 엽니다">가져오기</button>
       <button class="btn" id="btnNew" type="button" title="빈 틀로 새로 시작합니다">새 문서</button>
-      <button class="btn primary" id="btnCopy" type="button" title="위키 문서에 붙여 넣을 문법을 복사합니다"><span class="lg">위키 문법 </span>복사</button>
+      <button class="btn primary" id="btnCopy" type="button" title="위키 문서에 붙여 넣을 문법을 복사합니다"><span class="lg" data-tr>위키 문법 </span>복사</button>
     </div>
   </header>
 
@@ -932,7 +936,7 @@ table.jtt {
                 <span class="lbl">구간</span><div class="row"><select id="pGapA" aria-label="처음 역"></select><span class="lbl">~</span><select id="pGapB" aria-label="마지막 역"></select></div>
                 <span class="lbl">서식</span><input type="text" class="code" id="pGapStyle" placeholder="fs=sm">
               </div>
-              <p class="phint" id="propHint">서식은 칸 원문의 서식과 같은 문법으로, 그 역·열차 전체에 붙습니다. 이름표는 구성 › 고급의 일괄 서식에서 <code>row:.이름</code>·<code>col:.이름</code>으로 고를 때 씁니다.</p>
+              <p class="phint" id="propHint" data-tr>서식은 칸 원문의 서식과 같은 문법으로, 그 역·열차 전체에 붙습니다. 이름표는 구성 › 고급의 일괄 서식에서 <code>row:.이름</code>·<code>col:.이름</code>으로 고를 때 씁니다.</p>
             </div>
           </div>
         </div>
@@ -1060,14 +1064,14 @@ table.jtt {
 
           <section class="section" id="sec-notes">
             <h2>표 아래 주석</h2>
-            <p>표 밑에 한 줄씩 나옵니다. 칸과 같은 표기를 쓰므로 마침표는 <code>..</code>, 영문은 <code>`…`</code>로 적습니다.</p>
+            <p data-tr>표 밑에 한 줄씩 나옵니다. 칸과 같은 표기를 쓰므로 마침표는 <code>..</code>, 영문은 <code>`…`</code>로 적습니다.</p>
             <textarea class="code" id="rawNotes" spellcheck="false" placeholder="예) ◆印は川原で特急の通過を待ちます。"></textarea>
           </section>
 
           <section class="section" id="sec-adv">
             <h2>고급 <span class="h2sub">원문 문법</span></h2>
-            <p>문법을 아는 경우에만 쓰면 됩니다. 열·행 전체의 서식은 <b>표</b> 탭에서 범위를 골라 바꿀 수 있습니다.</p>
-            <div class="sub">일괄 서식 <code>[styles]</code> — 한 줄에 <code>선택자 서식…</code>. 예: <code>col:.ltd fc=#c00</code>, <code>row:.major fw=b</code>, <code>cell:가평/K8008 inv</code></div>
+            <p data-tr>문법을 아는 경우에만 쓰면 됩니다. 열·행 전체의 서식은 <b>표</b> 탭에서 범위를 골라 바꿀 수 있습니다.</p>
+            <div class="sub" data-tr>일괄 서식 <code>[styles]</code> — 한 줄에 <code>선택자 서식…</code>. 예: <code>col:.ltd fc=#c00</code>, <code>row:.major fw=b</code>, <code>cell:가평/K8008 inv</code></div>
             <textarea class="code" id="rawStyles" spellcheck="false" placeholder="[styles]"></textarea>
             <div class="field" id="advOld" hidden>
               <div class="sub">이 문서에 이미 쓰인 원문입니다. 새로 만들 때는 다른 기능으로 할 수 있습니다.</div>
@@ -1110,7 +1114,7 @@ table.jtt {
 <div class="dlg" id="dlgImport" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
   <div class="box">
     <h2 id="dlgTitle">가져오기</h2>
-    <p class="lead">위키 문서의 <code>{{#invoke:Timetable|csv|…}}</code>(예전 형식)나 <code>{{#invoke:Timetable|main|data=…}}</code>(새 형식)를 통째로 붙여 넣으세요. 예전 형식은 새 형식으로 바꿔서 엽니다.</p>
+    <p class="lead" data-tr>위키 문서의 <code>{{#invoke:Timetable|csv|…}}</code>(예전 형식)나 <code>{{#invoke:Timetable|main|data=…}}</code>(새 형식)를 통째로 붙여 넣으세요. 예전 형식은 새 형식으로 바꿔서 엽니다.</p>
     <textarea class="code" id="impText" spellcheck="false" style="min-height:15em" aria-label="가져올 내용"></textarea>
     <div class="detect" id="impDetect"></div>
     <div class="legacy" id="impLegacy" hidden>
@@ -1528,6 +1532,8 @@ const LUA_SRC = "local p = {}\nlocal EDMAP = false   -- エディタのプレビ
 <script>(function () {
 'use strict';
 const C = window.TTCore;
+const WL = window.WL, tx = WL.t;
+WL.page();
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 let LUA = null;
@@ -1571,8 +1577,8 @@ const KIND_SHOW = { '発': 'DEP', '着': 'ARR', '〃': 'q', '着発': '' };
 const isTimeBody = (b) => /^\d{3,4}$/.test(b);
 
 // 열 이름표: 엑셀의 A·B·C처럼 열차 열에는 ㄱ·ㄴ·ㄷ…(14개를 넘으면 ㄱㄱ·ㄱㄴ…)
-const JAMO = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
-function colLabel(i) { let s = ''; i += 1; while (i > 0) { const m = (i - 1) % 14; s = JAMO[m] + s; i = Math.floor((i - 1) / 14); } return s; }
+const JAMO = WL.lang === 'ja' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+function colLabel(i) { let s = ''; i += 1; while (i > 0) { const m = (i - 1) % JAMO.length; s = JAMO[m] + s; i = Math.floor((i - 1) / JAMO.length); } return s; }
 // 열차번호에서 서식(‘fw=b; ’ 등)을 뗀 글자
 const noText = (t) => splitCell(t.attr.no ?? '').body;
 function splitCell(raw) {
@@ -1651,9 +1657,9 @@ const ROLE_W = { km: 4.2, mk: 3.6, st: 7.4, ad: 2.6, alt: 8, 'r:alt': 8, 'r:km':
 // 사용자가 더한 열(운임 등): 키는 xa, xb …, 이름은 label.키, 폭은 width.키
 const isCustomRole = (r) => !ROLES.includes(String(r).replace(/^r:/, ''));
 function roleLabel(r) {
-  if (ROLE_LABEL[r]) return ROLE_LABEL[r];
-  const b = String(r).replace(/^r:/, ''), nm = b === revRole() ? '거리(종점부터)' : (S.doc && C.getSet(S.doc, 'label.' + b)) || b;
-  return (r !== b ? '오른쪽 ' : '') + nm;
+  if (tx(ROLE_LABEL[r])) return tx(ROLE_LABEL[r]);
+  const b = String(r).replace(/^r:/, ''), nm = b === revRole() ? tx('거리(종점부터)') : (S.doc && C.getSet(S.doc, 'label.' + b)) || b;
+  return r !== b ? tx('오른쪽 {name}', { name: nm }) : nm;
 }
 const colWidth = (b) => (S.doc && (C.getSet(S.doc, 'fit.' + b) || C.getSet(S.doc, 'width.' + b))) || '';
 const roleW = (r) => ROLE_W[r] ?? (+colWidth(String(r).replace(/^r:/, '')) || 3.6) + 0.6;
@@ -2132,7 +2138,7 @@ const ACT = {
     mutate(() => {
       S.doc.st = S.doc.st.filter((s) => !ids.includes(s.id));
       for (const tr of S.doc.down.concat(S.doc.up)) for (const id of ids) delete tr.cells[id];
-    }, `역 ${ids.length}개를 삭제했어요.`, true);
+    }, tx('역 {n}개를 삭제했어요.', { n: ids.length }), true);
   },
   stUp() { moveStations(-1); }, stDown() { moveStations(1); },
   stPair() {
@@ -2192,13 +2198,13 @@ const ACT = {
         if (m) t.attr.no = m[1] + (+m[2] + 2) + m[3];
         insertTrain(t, ref, true); ref = t.id; made.push(t.id);
       }
-    }, `열차 ${ids.length}개를 ${d >= 0 ? '+' : ''}${d}분으로 복제했어요.`, true);
+    }, tx('열차 {n}개를 {d}분으로 복제했어요.', { n: ids.length, d: (d >= 0 ? '+' : '') + d }), true);
     focusTrain(made[0]); renderGrid();
   },
   trShift() {
     const ids = selTrains(); const d = +$('#mins').value || 0; if (!ids.length || !d) return;
     mutate(() => ids.forEach((id) => { const t = trOf(id); for (const k of Object.keys(t.cells)) { const c = t.cells[k]; shiftCell(k, c, d); } }),
-      `시각을 ${d > 0 ? '+' : ''}${d}분 옮겼어요.`, true);
+      tx('시각을 {d}분 옮겼어요.', { d: (d > 0 ? '+' : '') + d }), true);
   },
   trMoveL() { moveTrains(-1); }, trMoveR() { moveTrains(1); },
   trLine() {
@@ -2208,7 +2214,7 @@ const ACT = {
   },
   trDel() {
     const ids = selTrains(); if (!ids.length) return toast('지울 열차를 고르세요.');
-    mutate(() => { S.doc[S.dir] = trains().filter((t) => !ids.includes(t.id)); }, `열차 ${ids.length}개를 삭제했어요.`, true);
+    mutate(() => { S.doc[S.dir] = trains().filter((t) => !ids.includes(t.id)); }, tx('열차 {n}개를 삭제했어요.', { n: ids.length }), true);
   },
   merge() {
     const { r0, r1, c0, c1 } = selRect();
@@ -2222,7 +2228,7 @@ const ACT = {
       const a = G.rows[r0].cells[c0], raw0 = getRaw(a), s = isSkip(raw0) ? { a: [], body: '' } : splitCell(raw0);   // 덮인 칸에서 시작하면 빈칸으로 보고 합친다
       setRaw(a, joinCell(setSpans(s.a, r1 - r0 + 1, c1 - c0 + 1), s.body));
       for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (r !== r0 || c !== c0) setRaw(G.rows[r].cells[c], '!!;');
-    }, `${r1 - r0 + 1}×${c1 - c0 + 1} 칸을 병합했어요.`, true);
+    }, tx('{r}×{c} 칸을 병합했어요.', { r: r1 - r0 + 1, c: c1 - c0 + 1 }), true);
   },
   unmerge() {
     const list = selDescs((d) => ['time', 'attr', 'foot', 'hcell'].includes(d.t));
@@ -2276,7 +2282,7 @@ function renderGrid() {
   clampSel();
   const wrap = $('#gridwrap');
   if (!S.doc.st.length && !trains().length) {
-    grid().innerHTML = `<tbody><tr><td class="empty" style="cursor:default"><b>빈 시각표입니다.</b><br>도구 띠의 <b>역 추가</b>·<b>열차 추가</b> 단추로 시작하거나, <b>가져오기</b>로 위키의 시각표를 불러오세요.</td></tr></tbody>`;
+    grid().innerHTML = `<tbody><tr><td class="empty" style="cursor:default"><b>${tx('빈 시각표입니다.')}</b><br>${tx('도구 띠의 역 추가·열차 추가 단추로 시작하거나, 가져오기로 위키의 시각표를 불러오세요.')}</td></tr></tbody>`;
     updateFx(); return;
   }
   // 필요한 셀 HTML 모으기
@@ -2292,10 +2298,10 @@ function renderGrid() {
     const trc = [row.kind === 'colhead' || row.kind === 'hdr' ? 'hdr' : '', row.kind === 'ftr' ? 'ftr' : '', row.line ? 'line' : '', row.pi > 0 ? 'dep' : '', row.pn === 'trk' ? 'trk' : ''].filter(Boolean).join(' ');
     out.push(`<tr${trc ? ` class="${trc}"` : ''}>`);
     // 행 손잡이: 누르면 그 역(착발역은 두 줄)·머리 행 전체를 고른다
-    const rhTip = r === 0 ? '' : row.kind === 'st' || row.kind === 'free' ? '역 행 전체 고르기' : '행 전체 고르기';
+    const rhTip = r === 0 ? '' : row.kind === 'st' || row.kind === 'free' ? tx('역 행 전체 고르기') : tx('행 전체 고르기');
     // 행 전체에 준 서식이 있으면 행 번호에도 같은 삼각형
     const rst = row.sid && stOf(row.sid) ? stOf(row.sid).style : null;
-    out.push(r === 0 ? '<td class="rh corner"></td>' : `<td class="rh${rst ? ' hf' : ''}" data-rh="${r}" data-tip="${esc(rhTip + (rst ? ' · 행 서식: ' + rst : ''))}">${r}</td>`);
+    out.push(r === 0 ? '<td class="rh corner"></td>' : `<td class="rh${rst ? ' hf' : ''}" data-rh="${r}" data-tip="${esc(rhTip + (rst ? ' · ' + tx('행 서식: {s}', { s: rst }) : ''))}">${r}</td>`);
     row.cells.forEach((d, c) => {
       const p = G.pos.get(d);
       if (p.r !== r || p.c !== c) return;
@@ -2313,17 +2319,17 @@ function renderGrid() {
       { const F = d.t === 'field' && stOf(d.sid) ? stOf(d.sid).fs || {} : null;
         const own = F ? [].concat(...fsChain(d).filter((k) => !isR(d.role) || k.startsWith('r.')).map((k) => strA(F[k]))) : CELLISH.has(d.t) && d.t !== 'free' ? splitCell(getRaw(d)).a : [];
         const real = own.filter((x) => !/^([\^<~]\d*|[&#]|!!|(rs|cs)=.*)$/.test(x));
-        if (real.length) { cls.push('hf'); d._ftip = '칸 서식: ' + real.join(' '); }
+        if (real.length) { cls.push('hf'); d._ftip = tx('칸 서식: {s}', { s: real.join(' ') }); }
         const bd = gridBorders(real);
         if (bd.length) { cls.push('bx'); st.push(...bd); } }
       let html = '';
       if (d.t === 'colhead') html = `<span class="trh">${roleLabel(d.role)}</span>`, cls.push('trh');
-      else if (d.t === 'trhead') { const tr = G.T[d.i]; html = colLabel(d.i); cls.push('trh'); d._tip = tr.gap ? '간격 열 · 누르면 이 열 전체를 고릅니다' : `열차 ${noText(tr) || d.i + 1} · 누르면 이 열차의 시각 칸 전체를 고릅니다`;
-        const cf = [tr.attr.style, tr.attr.tstyle].filter(Boolean).join(' '); if (cf) { cls.push('hf'); d._tip += ' · 열 서식: ' + cf; } }
-      else if (d.t === 'deflabel') { const df = defOf(d.area, d.i); html = esc(df.raw ? (df.key + ' (원문)') : df.join ? '↑ ' + df.key : (df.label || df.key)); }
+      else if (d.t === 'trhead') { const tr = G.T[d.i]; html = colLabel(d.i); cls.push('trh'); d._tip = tr.gap ? tx('간격 열 · 누르면 이 열 전체를 고릅니다') : tx('열차 {name} · 누르면 이 열차의 시각 칸 전체를 고릅니다', { name: noText(tr) || d.i + 1 });
+        const cf = [tr.attr.style, tr.attr.tstyle].filter(Boolean).join(' '); if (cf) { cls.push('hf'); d._tip += ' · ' + tx('열 서식: {s}', { s: cf }); } }
+      else if (d.t === 'deflabel') { const df = defOf(d.area, d.i); html = esc(df.raw ? tx('{key} (원문)', { key: df.key }) : df.join ? '↑ ' + df.key : (df.label || df.key)); }
       else if (d.t === 'gapx') cls.push('gapc');
-      else if (d.auto && getRaw(d) === '') { cls.push('auto', 'c'); html = AUTOV.get(autoKey(d)) || '자동'; d._tip = '시각에서 저절로 채운 값입니다. 직접 쓰면 그 값이 나옵니다'; }
-      else if (d.t === 'free') { cls.push('free'); html = esc(getRaw(d)) || (d.part === 'body' ? '<i>주석</i>' : ''); }
+      else if (d.auto && getRaw(d) === '') { cls.push('auto', 'c'); html = AUTOV.get(autoKey(d)) || tx('자동'); d._tip = tx('시각에서 저절로 채운 값입니다. 직접 쓰면 그 값이 나옵니다'); }
+      else if (d.t === 'free') { cls.push('free'); html = esc(getRaw(d)) || (d.part === 'body' ? `<i>${tx('주석')}</i>` : ''); }
       else {
         const raw = displayRaw(d), h = HCACHE.get(raw) || { h: esc(raw) };
         if (h.skip) { cls.push('cov'); html = ''; }
@@ -2339,9 +2345,9 @@ function renderGrid() {
       const span = (p.rs > 1 ? ` rowspan="${p.rs}"` : '') + (p.cs > 1 ? ` colspan="${p.cs}"` : '');
       out.push(`<td data-r="${r}" data-c="${c}" class="${cls.join(' ')}"${span} style="${st.join(';')}"${d._tip || d._ftip ? ` data-tip="${esc([d._tip, d._ftip].filter(Boolean).join(' · '))}"` : ''}>${html}</td>`);
     });
-    if (r === 0) out.push('<td class="gadd gadd-tr"><button type="button" data-gadd="tr" title="맨 뒤에 열차 추가" aria-label="맨 뒤에 열차 추가">＋</button></td>');
+    if (r === 0) out.push(`<td class="gadd gadd-tr"><button type="button" data-gadd="tr" title="${tx('맨 뒤에 열차 추가')}" aria-label="${tx('맨 뒤에 열차 추가')}">＋</button></td>`);
     out.push('</tr>');
-    if (r === addAfter) out.push(`<tr class="gaddr"><td class="rh"></td><td class="gadd gadd-st" colspan="${G.L}"><button type="button" data-gadd="st" title="맨 뒤에 역 추가" aria-label="맨 뒤에 역 추가">＋</button></td><td class="gadd-fill" colspan="${G.nt}"></td></tr>`);
+    if (r === addAfter) out.push(`<tr class="gaddr"><td class="rh"></td><td class="gadd gadd-st" colspan="${G.L}"><button type="button" data-gadd="st" title="${tx('맨 뒤에 역 추가')}" aria-label="${tx('맨 뒤에 역 추가')}">＋</button></td><td class="gadd-fill" colspan="${G.nt}"></td></tr>`);
   });
   out.push('</tbody>');
   grid().innerHTML = out.join('');
@@ -2414,21 +2420,21 @@ function updateFx() {
   if (!d) { where.textContent = '—'; fx.value = ''; fx.disabled = true; return; }
   where.textContent = where.title = describe(d);
   fx.disabled = d.t === 'blank' || d.t === 'gapx' || !!d.calc || d.t === 'colhead' || d.t === 'trhead' || !!d.ro || (d.t === 'deflabel' && defOf(d.area, d.i).raw);
-  fx.placeholder = d.t === 'field' && isR(d.role) ? '비우면 왼쪽과 같음 · 예: しゅんせん, **ちゅうおう' : '';
+  fx.placeholder = d.t === 'field' && isR(d.role) ? tx('비우면 왼쪽과 같음 · 예: しゅんせん, **ちゅうおう') : '';
   if (document.activeElement !== fx) fx.value = getRaw(d);
 }
 function describe(d) {
-  const trName = (id) => { const t = trOf(id); return t && t.gap ? '간격 열' : t ? (noText(t) || '열차 ' + (trains().indexOf(t) + 1)) : ''; };
+  const trName = (id) => { const t = trOf(id); return t && t.gap ? tx('간격 열') : t ? (noText(t) || tx('열차 {name}', { name: trains().indexOf(t) + 1 })) : ''; };
   const stName = (id) => C.plainName(stOf(id));
   switch (d.t) {
-    case 'time': return `${stName(d.sid)}${d.pn === 'arr' ? ' 착' : d.pn === 'dep' ? ' 발' : d.pn === 'trk' ? ' 번선' : ''} · ${trName(d.tid)}`;
+    case 'time': return `${stName(d.sid)}${d.pn === 'arr' ? ' ' + tx('착') : d.pn === 'dep' ? ' ' + tx('발') : d.pn === 'trk' ? ' ' + tx('번선') : ''} · ${trName(d.tid)}`;
     case 'attr': case 'foot': { const df = (d.t === 'attr' ? S.doc.rows : S.doc.foot).find((x) => x.key === d.key); return `${df ? df.label || df.key : d.key} · ${trName(d.tid)}`; }
-    case 'field': return `${stName(d.sid)} · ${roleLabel(d.role)}${d.ro ? ' (하행에서 수정)' : ''}`;
-    case 'gap': case 'gapx': return '간격 열';
-    case 'free': return `주석 행 · ${d.part === 'left' ? '왼쪽' : '본문'}`;
-    case 'deflabel': return `${d.area === 'rows' ? '머리' : '꼬리'} 행 이름`;
-    case 'hcell': { const df = defOf(d.area, d.i); return `${d.area === 'rows' ? '머리' : '꼬리'} 행 ${df.key} · 왼쪽 ${d.k + 1}번째 칸`; }
-    case 'trhead': return `${trName(d.tid)} — 클릭하면 열 전체 선택`;
+    case 'field': return `${stName(d.sid)} · ${roleLabel(d.role)}${d.ro ? ' ' + tx('(하행에서 수정)') : ''}`;
+    case 'gap': case 'gapx': return tx('간격 열');
+    case 'free': return tx(d.part === 'left' ? '주석 행 · 왼쪽' : '주석 행 · 본문');
+    case 'deflabel': return tx(d.area === 'rows' ? '머리 행 이름' : '꼬리 행 이름');
+    case 'hcell': { const df = defOf(d.area, d.i); return tx(d.area === 'rows' ? '머리 행 {key} · 왼쪽 {n}번째 칸' : '꼬리 행 {key} · 왼쪽 {n}번째 칸', { key: df.key, n: d.k + 1 }); }
+    case 'trhead': return tx('{name} — 클릭하면 열 전체 선택', { name: trName(d.tid) });
     default: return d.role ? roleLabel(d.role) : '';
   }
 }
@@ -2442,7 +2448,7 @@ function sink() {
   if (SINK && SINK.isConnected) return SINK;
   SINK = document.createElement('input');
   SINK.id = 'ksink'; SINK.className = 'ied idle'; SINK.type = 'text'; SINK.spellcheck = false; SINK.autocomplete = 'off';
-  SINK.setAttribute('aria-label', '고른 칸 고쳐 쓰기');
+  SINK.setAttribute('aria-label', tx('고른 칸 고쳐 쓰기'));
   $('#gridwrap').appendChild(SINK);
   SINK.addEventListener('keydown', onSinkKey);
   SINK.addEventListener('compositionstart', () => { if (!S.editing) beginEdit('', true); });
@@ -2595,7 +2601,7 @@ function bindGrid() {
     const { r0, r1, c0, c1 } = selRect(), lines = [];
     for (let r = r0; r <= r1; r++) { const a = []; for (let c = c0; c <= c1; c++) a.push(getRaw(G.rows[r].cells[c])); lines.push(a.join('\t')); }
     e.clipboardData.setData('text/plain', lines.join('\n')); e.preventDefault();
-    toast(`${r1 - r0 + 1}×${c1 - c0 + 1} 칸을 복사했어요.`);
+    toast(tx('{r}×{c} 칸을 복사했어요.', { r: r1 - r0 + 1, c: c1 - c0 + 1 }));
   });
   document.addEventListener('paste', (e) => {
     if ((document.activeElement !== g && document.activeElement !== SINK) || S.editing) return;
@@ -2606,7 +2612,7 @@ function bindGrid() {
     mutate(() => rows.forEach((vals, i) => vals.forEach((v, j) => {
       const r = r0 + i, c = c0 + j, d = G.rows[r] && G.rows[r].cells[c];
       if (d && (writable(d) || (d.t === 'field' && !d.ro && !d.calc))) setRaw(d, normalizeInput(d, v, r, c));
-    })), `${rows.length}행을 붙여 넣었어요.`, true);
+    })), tx('{n}행을 붙여 넣었어요.', { n: rows.length }), true);
   });
 }
 
@@ -2620,7 +2626,7 @@ function toggleDrawer(id) {
   for (const [x, [btn, title]] of Object.entries(PANELS)) {
     $('#' + x).hidden = S.drawer !== x;
     for (const b of $$(btn)) b.setAttribute('aria-pressed', String(S.drawer === x));
-    if (S.drawer === x) $('#panelTitle').textContent = x === 'drawProp' ? (ctxMode() === 'tr' ? '열차 속성' : '역 속성') : title;
+    if (S.drawer === x) $('#panelTitle').textContent = tx(x === 'drawProp' ? (ctxMode() === 'tr' ? '열차 속성' : '역 속성') : title);
   }
   refreshDrawers();
 }
@@ -2800,8 +2806,8 @@ function bodyRange() {
 }
 // 엑셀식 좌표: 열차 열은 ㄱㄴㄷ, 역 정보 열은 열 이름, 행은 왼쪽 번호
 const colName = (c) => (c >= G.L ? colLabel(c - G.L) : (roleLabel(G.LR[c]) || '?').replace(/\s+/g, ''));
-const rowSpan = (a, b) => (a === b ? `${a}행` : `${a}~${b}행`);
-const colSpan = (a, b) => (a === b ? `${colName(a)}열` : `${colName(a)}:${colName(b)}열`);
+const rowSpan = (a, b) => tx(a === b ? '{a}행' : '{a}~{b}행', { a, b });
+const colSpan = (a, b) => tx(a === b ? '{a}열' : '{a}:{b}열', { a: colName(a), b: colName(b) });
 function fmtTarget() {
   if (!G) return null;
   const { r0, r1, c0, c1 } = selRect(), d = G.rows[S.r] && G.rows[S.r].cells[S.c];
@@ -2810,7 +2816,7 @@ function fmtTarget() {
   // 역 정보 열 이름 → 열 전체
   if (d.t === 'colhead' && r0 === r1 && c0 === c1) {
     const role = baseRole(d.role);
-    return { kind: 'colrole', label: `${roleLabel(role)}열`, list: [{ ...styleLine(`col:${role} row:body`), inh: [], pos: null }] };
+    return { kind: 'colrole', label: tx('{a}열', { a: roleLabel(role) }), list: [{ ...styleLine(`col:${role} row:body`), inh: [], pos: null }] };
   }
   // 열차 열 전체(역 행만 — 행 손잡이와 같은 방식). 열차번호 같은 머리 행은 건드리지 않는다
   const [ba, bb] = bodyRange();
@@ -2979,12 +2985,12 @@ function initFmt() {
   // 색 견본
   for (const pop of $$('.colorpop')) {
     const key = pop.dataset.color;
-    pop.querySelector('.swatches').innerHTML = COLORS.map(([c, n]) => `<button type="button" class="sw${c ? '' : ' none'}" data-kv="${key}=${c}" data-tip="${n}" style="${c ? `--c:${c}` : ''}" aria-label="${n}"></button>`).join('')
-      + `<label class="sw custom" data-tip="다른 색"><input type="color" data-custom="${key}" value="#c0161c" aria-label="다른 색"></label>`;
+    pop.querySelector('.swatches').innerHTML = COLORS.map(([c, n]) => `<button type="button" class="sw${c ? '' : ' none'}" data-kv="${key}=${c}" data-tip="${tx(n)}" style="${c ? `--c:${c}` : ''}" aria-label="${tx(n)}"></button>`).join('')
+      + `<label class="sw custom" data-tip="${tx('다른 색')}"><input type="color" data-custom="${key}" value="#c0161c" aria-label="${tx('다른 색')}"></label>`;
   }
-  $('#popBorder .bgrid').innerHTML = BPOS.map(([ic, n, w]) => `<button class="ib" type="button" data-border="${w}" data-icon="${ic}" data-tip="${n}"></button>`).join('')
-    + `<button class="ib" type="button" data-border="clear" data-icon="eraser" data-tip="테두리 서식 지우기 (행·열 설정으로 돌아감)"></button>`;
-  $('#popBorder .bstyles').innerHTML = BSTY.map(([v, n]) => `<button type="button" class="ls" data-bs="${v}" data-tip="${n}" aria-pressed="${v === S.bstyle}">${lineSvg(v)}</button>`).join('');
+  $('#popBorder .bgrid').innerHTML = BPOS.map(([ic, n, w]) => `<button class="ib" type="button" data-border="${w}" data-icon="${ic}" data-tip="${tx(n)}"></button>`).join('')
+    + `<button class="ib" type="button" data-border="clear" data-icon="eraser" data-tip="${tx('테두리 서식 지우기 (행·열 설정으로 돌아감)')}"></button>`;
+  $('#popBorder .bstyles').innerHTML = BSTY.map(([v, n]) => `<button type="button" class="ls" data-bs="${v}" data-tip="${tx(n)}" aria-pressed="${v === S.bstyle}">${lineSvg(v)}</button>`).join('');
   paintIcons($('.tools'));
   const tools = $('.tools');
   tools.addEventListener('click', (e) => {
@@ -3038,7 +3044,7 @@ function refreshCtx() {
   let name = '칸';
   if (mode === 'st') {
     const L = selStations().map(stOf).filter(Boolean), R = L.filter((s) => !s.free);
-    name = R.length ? `역 · ${C.plainName(R[0])}${R.length > 1 ? ` 외 ${R.length - 1}` : ''}` : '주석 행';
+    name = R.length ? tx(R.length > 1 ? '역 · {name} 외 {n}' : '역 · {name}', { name: C.plainName(R[0]), n: R.length - 1 }) : tx('주석 행');
     const all = (f) => R.length > 0 && R.every(f);
     press('[data-st="pair"]', all((s) => s.pair));
     press('[data-st="track"]', all(hasTrack));
@@ -3051,15 +3057,15 @@ function refreshCtx() {
   } else if (mode === 'tr') {
     const L = selTrains().map(trOf).filter(Boolean);
     const no = (t) => { const v = String(t.attr.no ?? '').replace(/^[^;]*;\s*/, ''); return v || colLabel(G.T.indexOf(t)); };
-    name = L.length ? `열차 · ${no(L[0])}${L.length > 1 ? ` 외 ${L.length - 1}` : ''}` : '열차';
-    if (L.length === 1 && L[0].gap) name = '간격 열';
+    name = L.length ? tx(L.length > 1 ? '열차 · {name} 외 {n}' : '열차 · {name}', { name: no(L[0]), n: L.length - 1 }) : tx('열차');
+    if (L.length === 1 && L[0].gap) name = tx('간격 열');
     press('[data-tr="line"]', L.length && L.every((t) => !!t.line));
   } else if (mode === 'hl') {
     const area = ctxHeadArea();
-    name = area === 'rows' ? '머리 행 왼쪽' : '꼬리 행 왼쪽';
+    name = tx(area === 'rows' ? '머리 행 왼쪽' : '꼬리 행 왼쪽');
     press('[data-hl="raw"]', (area === 'rows' ? S.doc.rows : S.doc.foot).some((d) => d.raw));
   }
-  const nameBox = $('#ctxName'); nameBox.textContent = nameBox.title = name;
+  const nameBox = $('#ctxName'); if (mode === 'cell') name = tx(name); nameBox.textContent = nameBox.title = name;
 }
 // 머리·꼬리 행 왼쪽: 직접 짜기 ↔ 기본 모양
 function headLeftToggle() {
@@ -3089,11 +3095,11 @@ function refreshToolbar() {
   $('#barBg').style.background = getKV(a, 'bg') || 'transparent';
   const al = getKV(a, 'al'); const ai = { l: 'alignL', c: 'alignC', r: 'alignR' }[al] || 'alignL';
   const dd = $('#ddAlign'); if (dd.dataset.icon !== ai) { dd.dataset.icon = ai; paintIcons(dd.parentElement); }
-  const sc = $('#fmtScope'); sc.textContent = sc.title = T ? T.label : '고른 것 없음'; sc.dataset.kind = T ? T.kind : '';
-  sc.dataset.tip = !T ? '서식을 바꿀 칸을 고르세요' : T.kind === 'cell' ? '고른 칸에만 적용됩니다. 행·열 전체에 준 서식보다 우선합니다'
-    : T.kind === 'row' ? '이 행 전체에 적용됩니다. 칸에 따로 준 서식이 있으면 그 칸은 예외가 됩니다'
-    : T.kind === 'col' ? '이 열차의 시각 칸(역 행) 전체에 적용됩니다. 열차번호 등 머리 행은 빠집니다. 칸에 따로 준 서식이 있으면 그 칸은 예외가 됩니다'
-    : '이 열 전체(역 행)에 적용됩니다. 오른쪽에 같은 열이 있으면 함께 바뀝니다';
+  const sc = $('#fmtScope'); sc.textContent = sc.title = T ? T.label : tx('고른 것 없음'); sc.dataset.kind = T ? T.kind : '';
+  sc.dataset.tip = !T ? tx('서식을 바꿀 칸을 고르세요') : T.kind === 'cell' ? tx('고른 칸에만 적용됩니다. 행·열 전체에 준 서식보다 우선합니다')
+    : T.kind === 'row' ? tx('이 행 전체에 적용됩니다. 칸에 따로 준 서식이 있으면 그 칸은 예외가 됩니다')
+    : T.kind === 'col' ? tx('이 열차의 시각 칸(역 행) 전체에 적용됩니다. 열차번호 등 머리 행은 빠집니다. 칸에 따로 준 서식이 있으면 그 칸은 예외가 됩니다')
+    : tx('이 열 전체(역 행)에 적용됩니다. 오른쪽에 같은 열이 있으면 함께 바뀝니다');
   const d = G && G.rows[S.r] && G.rows[S.r].cells[S.c];
   const merged = !!d && CELLISH.has(d.t) && (() => { const sp = spans(splitCell(getRaw(d)).a); return sp.rs > 1 || sp.cs > 1; })();
   $('#btnMerge').setAttribute('aria-pressed', String(merged));
@@ -3114,7 +3120,7 @@ function initSym() {
   ensureHtml(tokens);
   $('#symList').innerHTML = SYMBOLS.map((s, i) => {
     const glyph = s[2] === 'wrap' ? esc(s[0]) : ((HCACHE.get(s[0]) || {}).h || esc(s[0]));
-    return `<button type="button" data-i="${i}" title="${esc(s[1])}"><span class="g">${glyph}</span><span class="k">${esc(s[2] === 'wrap' ? s[1] : s[0])}</span></button>`;
+    return `<button type="button" data-i="${i}" title="${esc(tx(s[1]))}"><span class="g">${glyph}</span><span class="k">${esc(s[2] === 'wrap' ? tx(s[1]) : s[0])}</span></button>`;
   }).join('');
   $('#symList').addEventListener('mousedown', (e) => { if (S.editing) e.preventDefault(); });
   $('#symList').addEventListener('click', (e) => {
@@ -3165,10 +3171,10 @@ function refreshDrawers() {
     $('#propHint').hidden = !!gap;
     if (gap) {
       const opts = C.stationOrder(S.doc, S.dir).filter((x) => !x.free).map((x) => `<option value="${x.id}">${esc(C.plainName(x))}</option>`).join('');
-      for (const [id, v, first] of [['#pGapA', gap.a, '처음 역부터'], ['#pGapB', gap.b, '마지막 역까지']]) { const el = $(id); el.innerHTML = `<option value="">${first}</option>` + opts; el.value = v || ''; }
+      for (const [id, v, first] of [['#pGapA', gap.a, '처음 역부터'], ['#pGapB', gap.b, '마지막 역까지']]) { const el = $(id); el.innerHTML = `<option value="">${tx(first)}</option>` + opts; el.value = v || ''; }
       for (const [id, v] of [['#pGapText', gapText(gap)], ['#pGapStyle', gap.style]]) if (document.activeElement !== $(id)) $(id).value = v || '';
     }
-    $('#panelTitle').textContent = gap ? '간격 열 속성' : showTr ? '열차 속성' : '역 속성';
+    $('#panelTitle').textContent = tx(gap ? '간격 열 속성' : showTr ? '열차 속성' : '역 속성');
   }
 }
 
@@ -3201,31 +3207,31 @@ function renderColLabels() {
   const roles = [...new Set(C.cols(S.doc).concat(C.rcols(S.doc)))].filter((r) => r !== 'ad');
   box.innerHTML = roles.map((r) => {
     const id = 'sLab_' + r, fit = !!C.getSet(S.doc, 'fit.' + r), nm = esc(roleLabel(r));
-    return `<label for="${id}">${isCustomRole(r) && r !== revRole() ? '더한 열' : nm}</label><div class="row">`
-      + (r === 'st' ? '' : `<input type="text" id="${id}" data-set="label.${r}" placeholder="${isCustomRole(r) ? '이름. 예: 三等賃金' : '이름 없음'}" aria-label="${nm} 이름" style="flex:1;min-width:8em">`)
-      + `<input type="number" step="0.1" min="0"${r === 'st' ? ` id="${id}"` : ''} data-colw="${r}" value="${esc(colWidth(r))}" placeholder="폭" aria-label="${nm} 폭(글자 수)" style="width:5.5em">`
-      + `<button type="button" class="btn tog" data-colfit="${r}" aria-pressed="${fit}"${colWidth(r) ? '' : ' disabled'} data-tip="폭을 넓히지 않고, 넘치는 글자를 가로로 좁힘">고정</button></div>`;
+    return `<label for="${id}">${isCustomRole(r) && r !== revRole() ? tx('더한 열') : nm}</label><div class="row">`
+      + (r === 'st' ? '' : `<input type="text" id="${id}" data-set="label.${r}" placeholder="${tx(isCustomRole(r) ? '이름. 예: 三等賃金' : '이름 없음')}" aria-label="${tx('{name} 이름', { name: nm })}" style="flex:1;min-width:8em">`)
+      + `<input type="number" step="0.1" min="0"${r === 'st' ? ` id="${id}"` : ''} data-colw="${r}" value="${esc(colWidth(r))}" placeholder="${tx('폭')}" aria-label="${tx('{name} 폭(글자 수)', { name: nm })}" style="width:5.5em">`
+      + `<button type="button" class="btn tog" data-colfit="${r}" aria-pressed="${fit}"${colWidth(r) ? '' : ' disabled'} data-tip="${tx('폭을 넓히지 않고, 넘치는 글자를 가로로 좁힘')}">${tx('고정')}</button></div>`;
   }).join('');
 }
 function renderComposer() {
   renderColLabels();
   const per = sepMap();
   for (const [side, el, name] of [['L', '#compL', '왼쪽'], ['R', '#compR', '오른쪽']]) {
-    const list = sideCols(side), pre = side === 'L' ? '' : 'r.', out = [`<span class="side">${name}</span>`];
+    const list = sideCols(side), pre = side === 'L' ? '' : 'r.', out = [`<span class="side">${tx(name)}</span>`];
     list.forEach((r, i) => {
       if (i > 0) {
         const v = per[pre + r] || '';
-        out.push(`<select data-csep="${pre + r}" class="${v ? 'on' : ''}" title="${roleLabel(list[i - 1])}와 ${roleLabel(r)} 사이 세로선">${SEP_OPTS.map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`);
+        out.push(`<select data-csep="${pre + r}" class="${v ? 'on' : ''}" title="${tx('{a}와 {b} 사이 세로선', { a: roleLabel(list[i - 1]), b: roleLabel(r) })}">${SEP_OPTS.map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${tx(l)}</option>`).join('')}</select>`);
       }
-      out.push(`<span class="chip"><span class="nm">${esc(roleLabel(r))}</span><button class="btn" type="button" data-side="${side}" data-ci="${i}" data-cact="L" title="앞으로 이동">‹</button><button class="btn" type="button" data-side="${side}" data-ci="${i}" data-cact="R" title="뒤로 이동">›</button><button class="btn" type="button" data-side="${side}" data-ci="${i}" data-cact="del" title="삭제">×</button></span>`);
+      out.push(`<span class="chip"><span class="nm">${esc(roleLabel(r))}</span><button class="btn" type="button" data-side="${side}" data-ci="${i}" data-cact="L" title="${tx('앞으로 이동')}">‹</button><button class="btn" type="button" data-side="${side}" data-ci="${i}" data-cact="R" title="${tx('뒤로 이동')}">›</button><button class="btn" type="button" data-side="${side}" data-ci="${i}" data-cact="del" title="${tx('삭제')}">×</button></span>`);
     });
     const rest = ROLES.filter((r) => !list.includes(r));
-    out.push(`<select class="add" data-cadd="${side}" aria-label="열 추가"><option value="">＋ 열 추가</option>${rest.map((r) => `<option value="${r}">${ROLE_LABEL[r]}</option>`).join('')}`
+    out.push(`<select class="add" data-cadd="${side}" aria-label="${tx('열 추가')}"><option value="">${tx('＋ 열 추가')}</option>${rest.map((r) => `<option value="${r}">${tx(ROLE_LABEL[r])}</option>`).join('')}`
       + (side === 'L' ? sideCols('R').filter((r) => isCustomRole(r) && !list.includes(r)) : sideCols('L').filter((r) => isCustomRole(r) && !list.includes(r))).map((r) => `<option value="${r}">${esc(roleLabel(r))}</option>`).join('')
-      + (side === 'L' && docDir() === 'both' && list.filter((x) => x === 'ad').length === 1 ? '<option value="ad">착발 하나 더 (상행 쪽)</option>' : '')
-      + (!revRole() && C.cols(S.doc).concat(C.rcols(S.doc)).includes('km') ? '<option value="__rev">거리 (종점부터)</option>' : '')
-      + `<option value="__new">새 종류의 열…(운임 등)</option></select>`);
-    if (!list.length) out.push('<span class="lbl">없음</span>');
+      + (side === 'L' && docDir() === 'both' && list.filter((x) => x === 'ad').length === 1 ? `<option value="ad">${tx('착발 하나 더 (상행 쪽)')}</option>` : '')
+      + (!revRole() && C.cols(S.doc).concat(C.rcols(S.doc)).includes('km') ? `<option value="__rev">${tx('거리 (종점부터)')}</option>` : '')
+      + `<option value="__new">${tx('새 종류의 열…(운임 등)')}</option></select>`);
+    if (!list.length) out.push(`<span class="lbl">${tx('없음')}</span>`);
     $(el).innerHTML = out.join('');
   }
 }
@@ -3259,11 +3265,11 @@ function refreshView() {
   $('#vwDir').value = docDir();
   const defs = S.doc.rows.concat(S.doc.foot).map((d) => [d.key, d.label || d.key]);
   const fill = (id, first, list) => { $(id).innerHTML = [['', first], ...list].map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join(''); };
-  fill('#vwStation', '고르세요', S.doc.st.filter((s) => !s.free).map((s) => [C.plainName(s), C.plainName(s)]));
-  fill('#vwType', S.doc.rows.some((d) => d.key === 'name') ? `${defs.find(([k]) => k === 'name')[1]} (기본)` : '없음', defs.filter(([k]) => k !== 'name'));
-  fill('#vwDest', '시각이 있는 마지막 역', defs);
-  fill('#vwDays', '나누지 않음', defs);
-  fill('#vwTri', '거리', C.cols(S.doc).concat(C.rcols(S.doc)).filter((x, i, a) => x !== 'km' && !['mk', 'st', 'ad', 'alt'].includes(x) && a.indexOf(x) === i).map((x) => [x, roleLabel(x)]));
+  fill('#vwStation', tx('고르세요'), S.doc.st.filter((s) => !s.free).map((s) => [C.plainName(s), C.plainName(s)]));
+  fill('#vwType', S.doc.rows.some((d) => d.key === 'name') ? tx('{name} (기본)', { name: defs.find(([k]) => k === 'name')[1] }) : tx('없음'), defs.filter(([k]) => k !== 'name'));
+  fill('#vwDest', tx('시각이 있는 마지막 역'), defs);
+  fill('#vwDays', tx('나누지 않음'), defs);
+  fill('#vwTri', tx('거리'), C.cols(S.doc).concat(C.rcols(S.doc)).filter((x, i, a) => x !== 'km' && !['mk', 'st', 'ad', 'alt'].includes(x) && a.indexOf(x) === i).map((x) => [x, roleLabel(x)]));
   for (const b of $$('[data-stog]')) b.setAttribute('aria-pressed', String(lookOn(b.dataset.stog)));
   if (document.activeElement !== $('#lvMap')) $('#lvMap').value = S.doc.set.filter(([k]) => k.startsWith('level.')).map(([k, x]) => k.slice(6) + ' ' + x).join('\n');
   // 예전·원문 설정은 쓰인 문서에서만
@@ -3278,21 +3284,21 @@ function refreshSetup() {
   for (const [area, el] of [['rows', '#defsRows'], ['foot', '#defsFoot']]) {
     const list = area === 'rows' ? S.doc.rows : S.doc.foot;
     // 자주 쓰는 것(이름·서식·합침)만 한 줄에, 나머지(키·오른쪽 이름·꾸밈)는 ⋯ 로 펼친다
-    $(el).innerHTML = '<tr><th>이름</th><th>값 표시</th><th>같은 값 병합</th><th></th></tr>' + list.map((d, i) => {
+    $(el).innerHTML = `<tr><th>${tx('이름')}</th><th>${tx('값 표시')}</th><th>${tx('같은 값 병합')}</th><th></th></tr>` + list.map((d, i) => {
       const open = DEF_OPEN.has(area + ':' + d.key), more = d.rlabel || d.style || d.auto;
       return `
       <tr data-area="${area}" data-i="${i}">
-        <td>${d.raw ? `<span class="lbl" title="${esc(d.raw.join(' | '))}">이름 칸 원문 (${esc(d.key)})</span>` : d.join ? `<span class="joinlbl">↑ ${esc(d.key)} <span class="lbl">위 행과 이름 칸 합침</span></span>` : `<input type="text" data-f="label" value="${esc(d.label ?? '')}" aria-label="이름">`}</td>
-        <td>${FMTS.some(([v]) => v === (d.fmt ?? '')) ? `<select data-f="fmt" aria-label="값 표시">${FMTS.map(([v, l]) => `<option value="${esc(v)}"${v === (d.fmt ?? '') ? ' selected' : ''}>${l}</option>`).join('')}<option value="*">직접 쓰기…</option></select>` : `<input type="text" data-f="fmt" value="${esc(d.fmt ?? '')}" aria-label="값 표시 원문">`}</td>
-        <td><button type="button" class="ib" data-ftog="merge" data-icon="merge" aria-pressed="${!!d.merge}" data-tip="같은 값 병합 — 이웃 열차의 값이 같으면 한 칸으로" aria-label="같은 값 병합"></button></td>
-        <td><button class="btn${more ? ' on' : ''}" type="button" data-defmore title="더 보기 — 빈칸 채우기·오른쪽 이름·서식·키" aria-expanded="${open}">⋯</button><button class="btn" type="button" data-defmv="-1" title="위로 이동">↑</button><button class="btn" type="button" data-defmv="1" title="아래로 이동">↓</button><button class="btn danger" type="button" data-defdel title="삭제">×</button></td>
+        <td>${d.raw ? `<span class="lbl" title="${esc(d.raw.join(' | '))}">${tx('이름 칸 원문 ({key})', { key: esc(d.key) })}</span>` : d.join ? `<span class="joinlbl">↑ ${esc(d.key)} <span class="lbl">${tx('위 행과 이름 칸 합침')}</span></span>` : `<input type="text" data-f="label" value="${esc(d.label ?? '')}" aria-label="${tx('이름')}">`}</td>
+        <td>${FMTS.some(([v]) => v === (d.fmt ?? '')) ? `<select data-f="fmt" aria-label="${tx('값 표시')}">${FMTS.map(([v, l]) => `<option value="${esc(v)}"${v === (d.fmt ?? '') ? ' selected' : ''}>${tx(l)}</option>`).join('')}<option value="*">${tx('직접 쓰기…')}</option></select>` : `<input type="text" data-f="fmt" value="${esc(d.fmt ?? '')}" aria-label="${tx('값 표시 원문')}">`}</td>
+        <td><button type="button" class="ib" data-ftog="merge" data-icon="merge" aria-pressed="${!!d.merge}" data-tip="${tx('같은 값 병합 — 이웃 열차의 값이 같으면 한 칸으로')}" aria-label="${tx('같은 값 병합')}"></button></td>
+        <td><button class="btn${more ? ' on' : ''}" type="button" data-defmore title="${tx('더 보기 — 빈칸 채우기·오른쪽 이름·서식·키')}" aria-expanded="${open}">⋯</button><button class="btn" type="button" data-defmv="-1" title="${tx('위로 이동')}">↑</button><button class="btn" type="button" data-defmv="1" title="${tx('아래로 이동')}">↓</button><button class="btn danger" type="button" data-defdel title="${tx('삭제')}">×</button></td>
       </tr>${open ? `
       <tr data-area="${area}" data-i="${i}" class="defmore"><td colspan="4"><div class="form">
-        ${area === 'rows' && i > 0 ? `<label>이름 칸</label><div class="row"><button type="button" class="btn tog" data-ftog="join" aria-pressed="${!!d.join}">위 행과 합치기</button><span class="lbl">열차명을 종별·애칭·설비 행으로 나눌 때</span></div>` : ''}
-        <label>빈칸 채우기</label><div class="row"><select data-f="auto" aria-label="빈칸 채우기">${AUTOS.map(([v, l]) => `<option value="${v}"${v === (d.auto || '') ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="lbl">비워 둔 칸을 시각에서 계산</span></div>
-        <label>오른쪽 이름</label><input type="text" data-f="rlabel" value="${esc(d.rlabel ?? '')}" placeholder="비우면 왼쪽 이름과 같음" aria-label="오른쪽 이름">
-        <label>키 (고급)</label><input type="text" class="code" data-f="key" value="${esc(d.key)}" aria-label="키">
-        <label>서식 원문</label><input type="text" class="code" data-f="style" value="${esc(d.style ?? '')}" placeholder="bb=1 va=t  (bt=1 이면 위 행과의 사이에 선)" aria-label="서식 원문">
+        ${area === 'rows' && i > 0 ? `<label>${tx('이름 칸')}</label><div class="row"><button type="button" class="btn tog" data-ftog="join" aria-pressed="${!!d.join}">${tx('위 행과 합치기')}</button><span class="lbl">${tx('열차명을 종별·애칭·설비 행으로 나눌 때')}</span></div>` : ''}
+        <label>${tx('빈칸 채우기')}</label><div class="row"><select data-f="auto" aria-label="${tx('빈칸 채우기')}">${AUTOS.map(([v, l]) => `<option value="${v}"${v === (d.auto || '') ? ' selected' : ''}>${tx(l)}</option>`).join('')}</select><span class="lbl">${tx('비워 둔 칸을 시각에서 계산')}</span></div>
+        <label>${tx('오른쪽 이름')}</label><input type="text" data-f="rlabel" value="${esc(d.rlabel ?? '')}" placeholder="${tx('비우면 왼쪽 이름과 같음')}" aria-label="${tx('오른쪽 이름')}">
+        <label>${tx('키 (고급)')}</label><input type="text" class="code" data-f="key" value="${esc(d.key)}" aria-label="${tx('키')}">
+        <label>${tx('서식 원문')}</label><input type="text" class="code" data-f="style" value="${esc(d.style ?? '')}" placeholder="${tx('bb=1 va=t (bt=1 이면 위 행과의 사이에 선)')}" aria-label="${tx('서식 원문')}">
       </div></td></tr>` : ''}`;
     }).join('');
   }
@@ -3397,14 +3403,14 @@ function refreshSrc() {
   if (srcDirty || document.activeElement === ta) return;
   const text = C.toText(S.doc, { compact: ($('#optCompact').getAttribute('aria-pressed') === 'true'), ditto: ($('#optCompact').getAttribute('aria-pressed') === 'true') });
   ta.value = text;
-  $('#srcInfo').textContent = `${text.length.toLocaleString()}자`;
+  $('#srcInfo').textContent = tx('{n}자', { n: text.length.toLocaleString() });
 }
 function initSrc() {
-  $('#srcText').addEventListener('input', () => { srcDirty = true; $('#srcInfo').textContent = '고친 내용이 아직 표에 적용되지 않았어요.'; });
+  $('#srcText').addEventListener('input', () => { srcDirty = true; $('#srcInfo').textContent = tx('고친 내용이 아직 표에 적용되지 않았어요.'); });
   $('#optCompact').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); srcDirty = false; refreshSrc(); });
   $('#btnSrcApply').addEventListener('click', () => {
     try { const doc = parseText($('#srcText').value); mutate(() => { S.doc = doc; }, '원문을 적용했어요.', true); srcDirty = false; refreshSrc(); syncView(); }
-    catch (err) { toast('원문을 읽지 못했어요: ' + err.message); }
+    catch (err) { toast(tx('원문을 읽지 못했어요: {e}', { e: tx(err.message) })); }
   });
 }
 
@@ -3427,7 +3433,7 @@ function parseText(text) {
   const { body, args } = splitInvoke(text);
   const j = JSON.parse(LUA.call('model_json', body));
   const doc = C.fromJSON(j);
-  if (!doc.st.length && !doc.down.length && !doc.raw.grid.length && !doc.raw.fares.length) throw new Error('역이나 열차를 찾지 못했어요.');
+  if (!doc.st.length && !doc.down.length && !doc.raw.grid.length && !doc.raw.fares.length) throw new Error(tx('역이나 열차를 찾지 못했어요.'));
   for (const [k, v] of Object.entries(args)) C.putSet(doc, k, v);     // 호출에 붙어 있던 값은 설정 줄로 옮긴다
   return doc;
 }
@@ -3585,7 +3591,7 @@ function initStPick() {
         const at = i < 0 ? S.doc.st.length : after ? i + 1 : i;
         S.doc.st.splice(at, 0, ...(S.dir === 'up' ? got.slice().reverse() : got));
       }
-    }, `역 ${got.filter((s) => !s.free).length}개를 넣었어요.`, true);
+    }, tx('역 {n}개를 넣었어요.', { n: got.filter((s) => !s.free).length }), true);
     hide(); focusStation(got[0].id); renderGrid();
   });
 }
@@ -3596,9 +3602,9 @@ function initImport() {
   const onInput = () => {
     const det = detectImport(ta.value);
     $('#impLegacy').hidden = det.kind !== 'csv';
-    $('#impDetect').innerHTML = !det.kind ? '' : det.kind === 'new' ? '새 형식으로 읽습니다.'
-      : det.kind === 'legacy' ? `예전 형식입니다(머리 행 ${esc(det.args.header ?? '4')} · 왼쪽 열 ${esc(det.args.left ?? '3')} · 꼬리 행 ${esc(det.args.footer ?? '1')}). 새 형식으로 바꿔 엽니다.`
-      : 'CSV만 붙여 넣었어요. 예전 #invoke에 쓰던 머리 행 수·왼쪽 열 수·꼬리 행 수·제목을 아래에 넣어 주세요.';
+    $('#impDetect').innerHTML = !det.kind ? '' : det.kind === 'new' ? tx('새 형식으로 읽습니다.')
+      : det.kind === 'legacy' ? tx('예전 형식입니다(머리 행 {h} · 왼쪽 열 {l} · 꼬리 행 {f}). 새 형식으로 바꿔 엽니다.', { h: esc(det.args.header ?? '4'), l: esc(det.args.left ?? '3'), f: esc(det.args.footer ?? '1') })
+      : tx('CSV만 붙여 넣었어요. 예전 #invoke에 쓰던 머리 행 수·왼쪽 열 수·꼬리 행 수·제목을 아래에 넣어 주세요.');
   };
   $('#btnImport').addEventListener('click', show);
   $('#impClose').addEventListener('click', hide);
@@ -3624,7 +3630,7 @@ function tsReload() { clearTimeout(tsTimer); tsTimer = setTimeout(() => { if (wi
 function warnLines(list) {
   const by = new Map();
   for (const t of new Set(list)) { const i = t.indexOf(': '), k = i < 0 ? t : t.slice(0, i); if (!by.has(k)) by.set(k, []); if (i >= 0) by.get(k).push(t.slice(i + 2)); }
-  return [...by].map(([k, v]) => `<div>${esc(k)}${v.length ? ': ' + esc(v.join(', ')) : ''}</div>`).join('');
+  return [...by].map(([k, v]) => `<div>${esc(tx(k))}${v.length ? ': ' + esc(v.join(', ')) : ''}</div>`).join('');
 }
 let WEEK0 = '';
 /* auto= 행의 저절로 채운 값: 미리보기(실제 모듈 출력)에서 읽어 표 탭의 빈칸에 흐리게 보인다 */
@@ -3685,7 +3691,7 @@ function renderPreview() {
     $('#pvTime').textContent = `${Math.round(performance.now() - t0)}ms`;
     scheduleGrow();
   } catch (err) {
-    $('#pvBody').innerHTML = `<div class="pv-err">미리보기를 그리지 못했어요.\n${esc(err.message)}</div>`;
+    $('#pvBody').innerHTML = `<div class="pv-err">${tx('미리보기를 그리지 못했어요.')}\n${esc(err.message)}</div>`;
   }
 }
 
@@ -3750,7 +3756,7 @@ function growTable0(tb) {
   const edCell = (x) => { const r = rowMap.get(x.r), c = colMap.get(x.c); return r == null || c == null ? null : { r, c }; };
   const coord = (p) => `${colName(p.c)}${p.r}`;
   const mark = (x, sym, why) => { const p = edCell(x); if (!p) return null; const k = p.r + ',' + p.c, o = GROW.cells.get(k) || { sym: '', why: [] }; if (!o.sym.includes(sym)) o.sym += sym; o.why.push(why); GROW.cells.set(k, o); return p; };
-  const fmtX = (v) => (Math.round(v * 10) / 10) + '배';
+  const fmtX = (v) => tx('{v}배', { v: Math.round(v * 10) / 10 });
   // 행: 역 행은 보통 높이(중앙값)와 비교, 머리·꼬리 행은 한 칸만 유난히 높을 때
   // 행 높이에서 위아래 선 굵기는 빼고 잰다(굵은 선·겹선만으로 높아진 것은 셈하지 않음)
   const trs = [...tb.rows], heights = trs.map((tr, ri) => {
@@ -3772,9 +3778,9 @@ function growTable0(tb) {
       .sort((a, b) => b.k - a.k);
     const t1 = own[0] && own[0].x;
     if (!base || H <= base * 1.15) return;
-    const rtxt = ` · 보통 행의 ${fmtX(H / base)}`;
-    const why = (x) => (x.fh ? '높이(ht=)를 정한 칸이라 행이 높아졌습니다' : '이 칸의 내용 때문에 행이 높아졌습니다');
-    const say = (ps, merged) => { const n = ps.length; GROW.rows.set(er, `${ps.slice(0, 3).map(coord).join('·')}${merged ? '(병합) 칸' : n > 3 ? ` 외 ${n - 3}칸` : ' 칸'} 때문에 높아졌습니다${rtxt}`); };
+    const rtxt = ' · ' + tx('보통 행의 {v}', { v: fmtX(H / base) });
+    const why = (x) => tx(x.fh ? '높이(ht=)를 정한 칸이라 행이 높아졌습니다' : '이 칸의 내용 때문에 행이 높아졌습니다');
+    const say = (ps, merged) => { const n = ps.length; GROW.rows.set(er, tx(merged ? '{at}(병합) 칸 때문에 높아졌습니다' : n > 3 ? '{at} 등 {n}칸 때문에 높아졌습니다' : '{at} 칸 때문에 높아졌습니다', { at: ps.slice(0, 3).map(coord).join('·'), n }) + rtxt); };
     const fixedH = own.map((o) => o.x).find((x) => x.fh);
     // 원인 후보
     //  역 행: 같은 열의 보통 칸보다 유난히 높은 칸(가장 유난한 것과 거의 같은 것까지)
@@ -3792,10 +3798,10 @@ function growTable0(tb) {
     // 병합한 칸이 병합한 행들보다 클 때
     const span = cells.filter((x) => x.rs > 1 && x.r <= ri && x.r + x.rs > ri).find((x) => x.h > x.H * 0.9);
     if (span) {
-      const p = mark(span, '↕', `병합한 칸(${span.rs}행)의 내용이 커서 그 행들이 높아졌습니다`);
+      const p = mark(span, '↕', tx('병합한 칸({n}행)의 내용이 커서 그 행들이 높아졌습니다', { n: span.rs }));
       if (p) { say([p], true); return; }
     }
-    GROW.rows.set(er, `행 전체가 높습니다(글자 크기 등 행 서식)${rtxt}`);
+    GROW.rows.set(er, tx('행 전체가 높습니다(글자 크기 등 행 서식)') + rtxt);
   });
   // 열: 정해진 최소 폭(없으면 열차 열의 보통 폭)보다 넓은 열
   const ncol = Math.max(0, ...occ.map((r) => r.length));
@@ -3811,15 +3817,15 @@ function growTable0(tb) {
     const ref = minW > 4 ? minW : ec >= G.L ? tbase : 0;
     if (!ref || W <= ref + 1.5 || W < ref * 1.08) continue;
     const fixed = own.find((x) => x.fw && x.W >= W - 1);
-    const rtxt = ` · 기본 폭의 ${fmtX(W / ref)}`;
+    const rtxt = ' · ' + tx('기본 폭의 {v}', { v: fmtX(W / ref) });
     // 균등 배분한 역명처럼 칸 폭에 맞춰 늘어나는 내용도 있으니, 넓어진 열만 칸을 따로 떼어 본래 폭을 잰다
     for (const x of own) if (x.w > 0) x.iw = intrinsicW(x.td, tb);
     const byIw = own.filter((x) => x.iw).sort((a, b) => b.iw - a.iw), mx = byIw.length ? byIw[0].iw : 0;
     const tops = fixed ? [fixed] : mx > W * 0.85 ? byIw.filter((x) => x.iw >= mx * 0.97) : [];
     if (tops.length && tops.length <= 2) {
-      const ps = tops.map((x) => mark(x, '↔', x.fw ? '폭(w=)을 정한 칸이라 열이 넓어졌습니다' : '이 칸의 내용 때문에 열이 넓어졌습니다')).filter(Boolean);
-      if (ps.length) GROW.cols.set(ec, `${ps.map(coord).join('·')} 칸 때문에 넓어졌습니다${rtxt}`);
-    } else GROW.cols.set(ec, `열 전체가 넓습니다(글자 크기 등 열 서식)${rtxt}`);
+      const ps = tops.map((x) => mark(x, '↔', tx(x.fw ? '폭(w=)을 정한 칸이라 열이 넓어졌습니다' : '이 칸의 내용 때문에 열이 넓어졌습니다'))).filter(Boolean);
+      if (ps.length) GROW.cols.set(ec, tx('{at} 칸 때문에 넓어졌습니다', { at: ps.map(coord).join('·') }) + rtxt);
+    } else GROW.cols.set(ec, tx('열 전체가 넓습니다(글자 크기 등 열 서식)') + rtxt);
   }
 }
 // 칸 하나를 같은 표 서식의 빈 표에 옮겨 담아, 열 폭에 끌려가지 않은 본래 폭을 잰다
@@ -3838,8 +3844,8 @@ function applyGrowMarks() {
   for (const el of g.querySelectorAll('.gw')) el.remove();
   for (const el of g.querySelectorAll('.gcause')) { el.classList.remove('gcause'); if (el.dataset.tip0 != null) { el.dataset.tip = el.dataset.tip0; delete el.dataset.tip0; } else delete el.dataset.tip; }
   const tip = (el, t) => { if (el.dataset.tip0 == null) el.dataset.tip0 = el.dataset.tip || ''; el.dataset.tip = (el.dataset.tip0 ? el.dataset.tip0 + ' · ' : '') + t; };
-  for (const [r, why] of GROW.rows) { const el = g.querySelector(`td.rh[data-rh="${r}"]`); if (el) { el.classList.add('grown'); tip(el, '높아진 행: ' + why); } }
-  for (const [c, why] of GROW.cols) { const el = g.querySelector(`tr:first-child td[data-c="${c}"]`); if (el) { el.classList.add('grown'); tip(el, '넓어진 열: ' + why); } }
+  for (const [r, why] of GROW.rows) { const el = g.querySelector(`td.rh[data-rh="${r}"]`); if (el) { el.classList.add('grown'); tip(el, tx('높아진 행: {s}', { s: why })); } }
+  for (const [c, why] of GROW.cols) { const el = g.querySelector(`tr:first-child td[data-c="${c}"]`); if (el) { el.classList.add('grown'); tip(el, tx('넓어진 열: {s}', { s: why })); } }
   for (const [k, o] of GROW.cells) {
     const [r, c] = k.split(','), el = g.querySelector(`td[data-r="${r}"][data-c="${c}"]`); if (!el) continue;
     el.classList.add('gcause'); tip(el, o.why.join(' · '));
@@ -3851,7 +3857,7 @@ function applyGrowMarks() {
    공통
    ========================================================================= */
 let toastT = 0;
-function toast(msg, undoable) {
+function toast(msg, undoable) { msg = tx(msg);
   $('#toastMsg').textContent = msg; $('#toastUndo').hidden = !undoable; $('#toast').hidden = false;
   clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').hidden = true; }, undoable ? 6000 : 3200);
 }
@@ -3994,18 +4000,18 @@ function parseParts(body) {
 const composeParts = (parts) => parts.map(partToRaw).filter((x) => x !== '').join('/');
 
 function partRow(p, i, n, kinds) {
-  const kindSel = `<select data-pf="k" aria-label="종류">${kinds.map((k) => `<option value="${k}"${k === p.k ? ' selected' : ''}>${CPART[k].label}</option>`).join('')}</select>`;
+  const kindSel = `<select data-pf="k" aria-label="${tx('종류')}">${kinds.map((k) => `<option value="${k}"${k === p.k ? ' selected' : ''}>${tx(CPART[k].label)}</option>`).join('')}</select>`;
   let field;
-  if (p.k === 'icon') field = `<select data-pf="v">${ICONS.map(([v, l]) => `<option value="${v}"${v === p.v ? ' selected' : ''}>${l}</option>`).join('')}${ICONS.some(([v]) => v === p.v) ? '' : `<option value="${esc(p.v)}" selected>${esc(p.v)}</option>`}</select>`;
-  else if (p.k === 'sym') field = `<select data-pf="v">${SYMS.map(([v, l]) => `<option value="${esc(v)}"${v === p.v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
-  else field = `<input type="text" data-pf="t" value="${esc(p.t ?? '')}" placeholder="${esc(CPART[p.k].ph || '')}">`;
-  const extra = (p.k === 'vnote' ? `<select data-pf="b" aria-label="괄호">${VNOTE.map(([v, l]) => `<option value="${v}"${v === (p.b || 'P') ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '')
-    + (p.k === 'vert' || p.k === 'vnote' ? `<button type="button" class="btn tcy" data-ptcy aria-pressed="${!!p.tcy}" data-tip="숫자 가로 묶기: 두세 자리 숫자를 세로쓰기 안에서 한 칸에 가로로 놓습니다 (rr12.)" aria-label="숫자 가로 묶기"><span>12</span></button>` : '');
-  return `<div class="prow" data-pi="${i}">${kindSel}${field}${extra}<span class="pbtns"><button class="btn ico" type="button" data-pm="-1" title="위로 이동"${i === 0 ? ' disabled' : ''}>↑</button><button class="btn ico" type="button" data-pm="1" title="아래로 이동"${i === n - 1 ? ' disabled' : ''}>↓</button><button class="btn ico" type="button" data-pdel title="삭제">×</button></span></div>`;
+  if (p.k === 'icon') field = `<select data-pf="v">${ICONS.map(([v, l]) => `<option value="${v}"${v === p.v ? ' selected' : ''}>${tx(l)}</option>`).join('')}${ICONS.some(([v]) => v === p.v) ? '' : `<option value="${esc(p.v)}" selected>${esc(p.v)}</option>`}</select>`;
+  else if (p.k === 'sym') field = `<select data-pf="v">${SYMS.map(([v, l]) => `<option value="${esc(v)}"${v === p.v ? ' selected' : ''}>${tx(l)}</option>`).join('')}</select>`;
+  else field = `<input type="text" data-pf="t" value="${esc(p.t ?? '')}" placeholder="${esc(tx(CPART[p.k].ph || ''))}">`;
+  const extra = (p.k === 'vnote' ? `<select data-pf="b" aria-label="${tx('괄호')}">${VNOTE.map(([v, l]) => `<option value="${v}"${v === (p.b || 'P') ? ' selected' : ''}>${tx(l)}</option>`).join('')}</select>` : '')
+    + (p.k === 'vert' || p.k === 'vnote' ? `<button type="button" class="btn tcy" data-ptcy aria-pressed="${!!p.tcy}" data-tip="${tx('숫자 가로 묶기: 두세 자리 숫자를 세로쓰기 안에서 한 칸에 가로로 놓습니다 (rr12.)')}" aria-label="${tx('숫자 가로 묶기')}"><span>12</span></button>` : '');
+  return `<div class="prow" data-pi="${i}">${kindSel}${field}${extra}<span class="pbtns"><button class="btn ico" type="button" data-pm="-1" title="${tx('위로 이동')}"${i === 0 ? ' disabled' : ''}>↑</button><button class="btn ico" type="button" data-pm="1" title="${tx('아래로 이동')}"${i === n - 1 ? ' disabled' : ''}>↓</button><button class="btn ico" type="button" data-pdel title="${tx('삭제')}">×</button></span></div>`;
 }
 // 부품 목록 편집기(공용): el 안에 그리고, 바뀌면 onChange(parts)
 function mountParts(el, parts, kinds, onChange) {
-  el.innerHTML = parts.length ? parts.map((p, i) => partRow(p, i, parts.length, kinds)).join('') : '<p class="empty-note">항목이 없습니다. 아래에서 항목을 추가하세요.</p>';
+  el.innerHTML = parts.length ? parts.map((p, i) => partRow(p, i, parts.length, kinds)).join('') : `<p class="empty-note">${tx('항목이 없습니다. 아래에서 항목을 추가하세요.')}</p>`;
   el.onchange = (e) => {
     const row = e.target.closest('.prow'); if (!row) return;
     const i = +row.dataset.pi, f = e.target.dataset.pf, np = parts.map((x) => ({ ...x }));
@@ -4036,7 +4042,7 @@ function refreshCmp() {
   const d = curCellDesc(), box = $('#cmpList');
 
   $('#cmpAdd').hidden = !d;
-  if (!d) { box.innerHTML = '<p class="empty-note">시각·머리 행·꼬리 행·주석 행의 칸을 고르세요. 역 정보 열(역명·착발 등)은 표에서 바로 고쳐 씁니다.</p>'; $('#cmpPv').innerHTML = ''; return; }
+  if (!d) { box.innerHTML = `<p class="empty-note">${tx('시각·머리 행·꼬리 행·주석 행의 칸을 고르세요. 역 정보 열(역명·착발 등)은 표에서 바로 고쳐 씁니다.')}</p>`; $('#cmpPv').innerHTML = ''; return; }
   const c = splitCell(getRaw(d)), parts = parseParts(c.body);
   mountParts(box, parts, CELL_KINDS, (np) => mutate(() => setRaw(d, joinCell(c.a, composeParts(np)))));
   ensureHtml([displayRaw(d)]);
@@ -4077,9 +4083,9 @@ let TITLE_PARTS = null;
 function renderTitleCmp(focusLast) {
   const raw = C.getSet(S.doc, 'title') || '', el = $('#titleCmp');
   const parts = TITLE_PARTS && composeTitle(TITLE_PARTS.parts) === raw ? TITLE_PARTS.parts : parseTitle(raw);
-  if (composeTitle(parts) !== raw.replace(/\s+/g, ' ').trim()) { if (!el.contains(document.activeElement)) el.innerHTML = `<input type="text" class="code" data-set="title" value="${esc(raw)}" aria-label="세로 제목 원문">`; el.onchange = el.onclick = null; return; }
-  el.innerHTML = parts.map((p, i) => `<div class="prow" data-pi="${i}"><select data-pf="k">${Object.entries(TPART).map(([k, v]) => `<option value="${k}"${k === p.k ? ' selected' : ''}>${v.label}</option>`).join('')}</select><input type="text" data-pf="t" value="${esc(p.t)}" placeholder="글자"><span class="pbtns"><button class="btn ico" type="button" data-pm="-1"${i === 0 ? ' disabled' : ''}>↑</button><button class="btn ico" type="button" data-pm="1"${i === parts.length - 1 ? ' disabled' : ''}>↓</button><button class="btn ico" type="button" data-pdel>×</button></span></div>`).join('')
-    + `<div class="addrow"><button class="btn" type="button" data-tadd>＋ 항목 추가</button></div>`;
+  if (composeTitle(parts) !== raw.replace(/\s+/g, ' ').trim()) { if (!el.contains(document.activeElement)) el.innerHTML = `<input type="text" class="code" data-set="title" value="${esc(raw)}" aria-label="${tx('세로 제목 원문')}">`; el.onchange = el.onclick = null; return; }
+  el.innerHTML = parts.map((p, i) => `<div class="prow" data-pi="${i}"><select data-pf="k">${Object.entries(TPART).map(([k, v]) => `<option value="${k}"${k === p.k ? ' selected' : ''}>${tx(v.label)}</option>`).join('')}</select><input type="text" data-pf="t" value="${esc(p.t)}" placeholder="${tx('글자')}"><span class="pbtns"><button class="btn ico" type="button" data-pm="-1"${i === 0 ? ' disabled' : ''}>↑</button><button class="btn ico" type="button" data-pm="1"${i === parts.length - 1 ? ' disabled' : ''}>↓</button><button class="btn ico" type="button" data-pdel>×</button></span></div>`).join('')
+    + `<div class="addrow"><button class="btn" type="button" data-tadd>${tx('＋ 항목 추가')}</button></div>`;
   if (focusLast) { const ins = el.querySelectorAll('input[data-pf="t"]'); if (ins.length) ins[ins.length - 1].focus(); }
   const put = (np, focus) => {
     TITLE_PARTS = { parts: np };
@@ -4131,9 +4137,9 @@ function putTopRows(rows) {
   for (const k of ['topl', 'top', 'topr']) C.putSet(S.doc, k, '');
 }
 function renderTopCmp() {
-  const rows = topRows(), el = $('#topCmp'), sel = (f, list, v) => `<select data-tf="${f}" class="${{ look: 'c-s', fs: 'c-s', al: 'c-a', gap: 'c-g' }[f]}" aria-label="${{ look: '모양', fs: '크기', al: '위치', gap: '앞 간격' }[f]}">${list.map(([k, l]) => `<option value="${k}"${k === (v || '') ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
-  el.innerHTML = rows.map((r, ri) => `<div class="trowed" data-ri="${ri}"><div class="lbl">${ri + 1}번째 줄</div><div class="phdr"><span class="c-t">글자</span><span class="c-s">모양</span><span class="c-s">크기</span><span class="c-a">위치</span><span class="c-g">앞 간격</span></div>${r.map((it, ii) => `<div class="prow" data-ii="${ii}"><input type="text" class="c-t" data-tf="t" value="${esc(it.t)}" placeholder="글자" aria-label="글자">${sel('look', TOP_LOOK, it.look)}${sel('fs', TOP_SIZE, it.fs)}${sel('al', TOP_AL, it.al)}${sel('gap', TOP_GAP, it.gap)}<span class="pbtns"><button class="btn ico" type="button" data-tdel title="삭제">×</button></span></div>`).join('')}<div class="addrow"><button class="btn" type="button" data-titem>＋ 항목 추가</button><button class="btn" type="button" data-trowdel>줄 삭제</button></div></div>`).join('')
-    + `<div class="addrow"><button class="btn" type="button" data-trow>＋ 줄 추가</button></div>`;
+  const rows = topRows(), el = $('#topCmp'), sel = (f, list, v) => `<select data-tf="${f}" class="${{ look: 'c-s', fs: 'c-s', al: 'c-a', gap: 'c-g' }[f]}" aria-label="${tx({ look: '모양', fs: '크기', al: '위치', gap: '앞 간격' }[f])}">${list.map(([k, l]) => `<option value="${k}"${k === (v || '') ? ' selected' : ''}>${tx(l)}</option>`).join('')}</select>`;
+  el.innerHTML = rows.map((r, ri) => `<div class="trowed" data-ri="${ri}"><div class="lbl">${tx('{n}번째 줄', { n: ri + 1 })}</div><div class="phdr"><span class="c-t">${tx('글자')}</span><span class="c-s">${tx('모양')}</span><span class="c-s">${tx('크기')}</span><span class="c-a">${tx('위치')}</span><span class="c-g">${tx('앞 간격')}</span></div>${r.map((it, ii) => `<div class="prow" data-ii="${ii}"><input type="text" class="c-t" data-tf="t" value="${esc(it.t)}" placeholder="${tx('글자')}" aria-label="${tx('글자')}">${sel('look', TOP_LOOK, it.look)}${sel('fs', TOP_SIZE, it.fs)}${sel('al', TOP_AL, it.al)}${sel('gap', TOP_GAP, it.gap)}<span class="pbtns"><button class="btn ico" type="button" data-tdel title="${tx('삭제')}">×</button></span></div>`).join('')}<div class="addrow"><button class="btn" type="button" data-titem>${tx('＋ 항목 추가')}</button><button class="btn" type="button" data-trowdel>${tx('줄 삭제')}</button></div></div>`).join('')
+    + `<div class="addrow"><button class="btn" type="button" data-trow>${tx('＋ 줄 추가')}</button></div>`;
   const put = (nr) => mutate(() => putTopRows(nr));
   el.onchange = (e) => {
     const r = e.target.closest('.trowed'), it = e.target.closest('.prow'); if (!r || !it) return;
@@ -4162,7 +4168,7 @@ function lockAutoZoom() {
 function init() {
   lockAutoZoom();
   try { LUA = C.createLua(window.fengari, LUA_SRC); }
-  catch (err) { $('#pvBody').innerHTML = `<div class="pv-err">모듈을 불러오지 못했어요. 인터넷 연결(cdn.jsdelivr.net)을 확인하세요.\n${esc(err.message)}</div>`; }
+  catch (err) { $('#pvBody').innerHTML = `<div class="pv-err">${tx('모듈을 불러오지 못했어요. 인터넷 연결(cdn.jsdelivr.net)을 확인하세요.')}\n${esc(err.message)}</div>`; }
 
   let saved = restore();
   if (saved) { S.doc = saved.doc; S.dir = saved.dir === 'up' ? 'up' : 'down'; }
@@ -4198,7 +4204,7 @@ function init() {
   $('#btnCopy').addEventListener('click', () => {
     const text = C.toText(S.doc, { compact: ($('#optCompact').getAttribute('aria-pressed') === 'true'), ditto: ($('#optCompact').getAttribute('aria-pressed') === 'true') });
     const fallback = () => { setTab('src'); const ta = $('#srcText'); ta.value = text; ta.focus(); ta.select(); toast('원문 탭에서 전체 선택해 두었어요. Ctrl+C로 복사하세요.'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(`위키 문법 ${text.length.toLocaleString()}자를 복사했어요. 문서에 붙여 넣으세요.`), fallback);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast(tx('위키 문법 {n}자를 복사했어요. 문서에 붙여 넣으세요.', { n: text.length.toLocaleString() })), fallback);
     else fallback();
   });
   const fx = $('#fxInput');
@@ -4216,6 +4222,9 @@ function init() {
 
   changed();
   focusGrid();
+  /* 말을 바꾸면 다시 읽으므로, 아직 반영하지 않은 원문은 잠시 맡겼다가 되돌린다 */
+  WL.before.push(() => { persist(); try { if (srcDirty) sessionStorage.setItem('tt.src', $('#srcText').value); } catch (e) { /* 없음 */ } });
+  try { const s = sessionStorage.getItem('tt.src'); if (s != null) { sessionStorage.removeItem('tt.src'); setTab('src'); $('#srcText').value = s; srcDirty = true; $('#srcInfo').textContent = tx('고친 내용이 아직 표에 적용되지 않았어요.'); } } catch (e) { /* 없음 */ }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
